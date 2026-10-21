@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
@@ -7,6 +7,7 @@ import { mergePageContent } from '@data/pages/mergePageContent'
 import { sectionKeyForPath } from '@data/pages/registry'
 import { cmsKeyForPath, parseLocalizedPathname, stripLocale } from '@i18n/localizedPath'
 import { applyPageSeo, DEFAULT_SEO, stripHtml } from '@utils/seo'
+import { bindScrollRise } from '@utils/scrollRise'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import OtherCelebrations from './OtherCelebrations'
@@ -38,6 +39,7 @@ const PUBLIC_SEO = {
  */
 export default function Layout({ hasHero = false }) {
   const { pathname } = useLocation()
+  const pageRef = useRef(null)
   const { company, section, pages } = useContent()
   const { t, locale, defaultLocale } = useLocale()
   const pathOnly = stripLocale(pathname)
@@ -46,6 +48,8 @@ export default function Layout({ hasHero = false }) {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname])
+
+  useLayoutEffect(() => bindScrollRise(pageRef.current), [pathname])
 
   useEffect(() => {
     if (pathOnly === '/') {
@@ -77,7 +81,7 @@ export default function Layout({ hasHero = false }) {
   }, [pathname, pathOnly, company?.name, section, t, locale, pages, defaultLocale])
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={pageRef}>
       <Navbar hasHero={hasHero} />
       <main className={`${styles.main} ${!hasHero ? styles.withOffset : ''}`}>
         <Outlet />

@@ -1,15 +1,13 @@
-/* Used by sections via useInView: toggle one of these classes once inView is true.
-   Kept deliberately subtle — fade + small rise, no bounce/scale gimmicks,
-   per the "luxury, professional, not an animation playground" direction. */
+/* Scroll entrances. The rise is meant to be seen: a clear lift, then a soft settle. */
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(3.5rem) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -22,7 +20,7 @@
   opacity: 0;
 }
 .fade-in-up.is-visible {
-  animation: fadeInUp 0.8s var(--ease-luxury) forwards;
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .fade-in {
@@ -30,4 +28,90 @@
 }
 .fade-in.is-visible {
   animation: fadeIn 0.8s var(--ease-luxury) forwards;
+}
+
+/* Page-wide scroll rise. Sections slide up; cards also grow into place, one after another. */
+@keyframes scrollRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollRiseCard {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4rem, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+[data-rise='wait'] {
+  opacity: 0 !important;
+  transform: translate3d(0, 5.25rem, 0) !important;
+}
+
+[data-rise-kind='card'][data-rise='wait'] {
+  transform: translate3d(0, 4rem, 0) scale(0.9) !important;
+}
+
+[data-rise='in'] {
+  animation: scrollRiseIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation-delay: var(--rise-delay, 0ms) !important;
+}
+
+[data-rise-kind='card'][data-rise='in'] {
+  animation-name: scrollRiseCard !important;
+  animation-duration: 0.7s !important;
+}
+
+[data-rise='done'] {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-rise-kind='card'][data-rise='done'] {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+[data-rise-kind='card'][data-rise='done']:hover {
+  transform: translateY(-8px) !important;
+}
+
+/* Let a card play its own rise when a parent was already hidden for an older fade. */
+[data-rise-show] {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rise='wait'],
+  [data-rise='in'],
+  [data-rise='done'],
+  [data-rise-kind='card'][data-rise='done']:hover {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  [data-rise='wait'],
+  [data-rise='in'],
+  [data-rise='done'] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
