@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class I18nController extends Controller
 {
@@ -20,7 +19,7 @@ class I18nController extends Controller
 
     public function update(Request $request)
     {
-        $codeRule = ['string', Rule::regex(Locale::CODE_PATTERN)];
+        $codeRule = ['string', 'regex:'.Locale::CODE_PATTERN];
         $data = $request->validate([
             'defaultLocale' => array_merge(['nullable'], $codeRule),
             'enabledLocales' => ['nullable', 'array'],

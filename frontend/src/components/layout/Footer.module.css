@@ -308,7 +308,9 @@
 }
 
 .langBlock {
+  position: relative;
   margin-top: 1.35rem;
+  max-width: 16rem;
 }
 
 .langLabel {
@@ -320,37 +322,79 @@
   color: var(--color-sky-light);
 }
 
-.langRow {
+.langBtn {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.langChip {
-  display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 0.32rem 0.55rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   cursor: pointer;
   font-family: inherit;
-  transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 
-.langChip:hover {
-  border-color: rgba(126, 196, 240, 0.7);
+.langBtn:hover,
+.langBtn[aria-expanded='true'] {
+  border-color: rgba(126, 196, 240, 0.75);
+}
+
+.langCurrent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.langChevron,
+.langChevronOpen {
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.langChevronOpen {
+  transform: rotate(180deg);
+}
+
+.langMenu {
+  z-index: 6;
+  max-height: 22rem;
+  margin: 0.4rem 0 0;
+  padding: 0.35rem;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 0.9rem;
+  background: rgba(8, 18, 36, 0.55);
+  border: 1px solid rgba(126, 196, 240, 0.35);
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.langOption:hover {
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-white);
 }
 
-.langChip[aria-pressed='true'] {
+.langOption[aria-selected='true'] {
   background: var(--color-sky-light);
-  border-color: var(--color-sky-light);
   color: var(--color-navy-deep);
 }
 

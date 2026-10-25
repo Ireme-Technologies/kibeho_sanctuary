@@ -1,4 +1,5 @@
-import { MapPin, Phone, Mail, Heart } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { MapPin, Phone, Mail, Heart, ChevronDown } from 'lucide-react'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
 import { getVisibleSocials, resolveSocialIcon } from '@utils/socials'
@@ -14,6 +15,25 @@ export default function Footer() {
   const { company, footerLinks, footerServiceLinks, footerCta } = useContent()
   const { locales, locale, t } = useLocale()
   const switchLocale = useSwitchLocale()
+  const [langOpen, setLangOpen] = useState(false)
+  const langRef = useRef(null)
+  const currentLocale = locales.find((item) => item.code === locale) || locales[0]
+
+  useEffect(() => {
+    if (!langOpen) return undefined
+    const onDown = (event) => {
+      if (!langRef.current?.contains(event.target)) setLangOpen(false)
+    }
+    const onKey = (event) => {
+      if (event.key === 'Escape') setLangOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [langOpen])
   const brandName = company.name || 'Shrine of Our Lady of Kibeho'
   const socials = getVisibleSocials(company.socials)
 
@@ -88,24 +108,45 @@ export default function Footer() {
               })}
             </div>
           ) : null}
-          <div className={styles.langBlock}>
+          <div className={styles.langBlock} ref={langRef}>
             <p className={styles.langLabel} id="footer-lang">
               {t('language')}
             </p>
-            <div className={styles.langRow} role="group" aria-labelledby="footer-lang">
-              {locales.map((l) => (
-                <button
-                  key={l.code}
-                  type="button"
-                  className={styles.langChip}
-                  aria-pressed={locale === l.code}
-                  onClick={() => switchLocale(l.code)}
-                >
-                  <span aria-hidden="true">{l.flag}</span>
-                  {l.code.toUpperCase()}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              className={styles.langBtn}
+              onClick={() => setLangOpen((open) => !open)}
+              aria-haspopup="listbox"
+              aria-expanded={langOpen}
+              aria-labelledby="footer-lang"
+            >
+              <span className={styles.langCurrent}>
+                <span aria-hidden="true">{currentLocale?.flag}</span>
+                <span>{currentLocale?.nativeLabel || currentLocale?.label || locale.toUpperCase()}</span>
+              </span>
+              <ChevronDown size={16} className={langOpen ? styles.langChevronOpen : styles.langChevron} />
+            </button>
+            {langOpen ? (
+              <ul className={styles.langMenu} role="listbox" aria-labelledby="footer-lang">
+                {locales.map((item) => (
+                  <li key={item.code}>
+                    <button
+                      type="button"
+                      className={styles.langOption}
+                      role="option"
+                      aria-selected={locale === item.code}
+                      onClick={() => {
+                        switchLocale(item.code)
+                        setLangOpen(false)
+                      }}
+                    >
+                      <span aria-hidden="true">{item.flag}</span>
+                      <span>{item.nativeLabel || item.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </div>
 
