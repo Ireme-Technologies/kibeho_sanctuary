@@ -38,6 +38,8 @@ export default function HomeNewsSimple() {
   const posts = (blogPosts || []).slice(0, 3)
   const [ref, inView] = useInView(0.12)
 
+  if (!posts.length) return null
+
   return (
     <section className={styles.section} ref={ref}>
       <div className="container">

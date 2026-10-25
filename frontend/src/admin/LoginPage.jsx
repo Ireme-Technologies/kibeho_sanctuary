@@ -58,7 +58,7 @@ function LoginBrandPanel({ company }) {
 }
 
 export default function LoginPage() {
-  const { login, registerAdmin, user, loading } = useAuth()
+  const { login, user, loading } = useAuth()
   const { company } = useContent()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -66,7 +66,6 @@ export default function LoginPage() {
   const resetEmail = params.get('email') || ''
 
   const [mode, setMode] = useState(resetToken ? 'reset' : 'login')
-  const [name, setName] = useState('')
   const [email, setEmail] = useState(resetEmail || '')
   const [password, setPassword] = useState('')
   const [passwordConfirmation, setPasswordConfirmation] = useState('')
@@ -94,26 +93,6 @@ export default function LoginPage() {
       navigate('/admin')
     } catch (err) {
       setError(firstError(err) || 'Login failed')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  const handleRegister = async (e) => {
-    e.preventDefault()
-    setSubmitting(true)
-    setError('')
-    setMessage('')
-    try {
-      await registerAdmin({
-        name,
-        email,
-        password,
-        password_confirmation: passwordConfirmation,
-      })
-      navigate('/admin')
-    } catch (err) {
-      setError(firstError(err))
     } finally {
       setSubmitting(false)
     }
@@ -163,14 +142,12 @@ export default function LoginPage() {
 
   const titles = {
     login: 'Welcome back',
-    register: 'Create admin account',
     forgot: 'Reset password',
     reset: 'Choose a new password',
   }
 
   const subtitles = {
     login: 'Sign in to manage the official shrine website.',
-    register: 'Register a dashboard account for shrine content management.',
     forgot: 'We will email a link to reset your password.',
     reset: 'Enter and confirm your new password.',
   }
@@ -224,78 +201,9 @@ export default function LoginPage() {
                 <button
                   type="button"
                   className={`${styles.btn} ${styles.btnSecondary}`}
-                  onClick={() => go('register')}
-                >
-                  Create admin account
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.btn} ${styles.btnSecondary}`}
                   onClick={() => go('forgot')}
                 >
                   Forgot password?
-                </button>
-              </div>
-            </form>
-          )}
-
-          {mode === 'register' && (
-            <form onSubmit={handleRegister}>
-              <h2>{titles.register}</h2>
-              <p>{subtitles.register}</p>
-              <div className={styles.form}>
-                <div className={styles.field}>
-                  <label htmlFor="reg-name">Name</label>
-                  <input
-                    id="reg-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="reg-email">Email</label>
-                  <input
-                    id="reg-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="reg-password">Password</label>
-                  <PasswordInput
-                    id="reg-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    show={showPassword}
-                    onToggle={() => setShowPassword((v) => !v)}
-                    minLength={8}
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="reg-password-confirm">Confirm password</label>
-                  <PasswordInput
-                    id="reg-password-confirm"
-                    value={passwordConfirmation}
-                    onChange={(e) => setPasswordConfirmation(e.target.value)}
-                    show={showPasswordConfirm}
-                    onToggle={() => setShowPasswordConfirm((v) => !v)}
-                    minLength={8}
-                  />
-                </div>
-                {error && <p className={styles.error}>{error}</p>}
-                <button className={styles.btn} type="submit" disabled={submitting}>
-                  {submitting ? 'Creating…' : 'Create admin account'}
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.btn} ${styles.btnSecondary}`}
-                  onClick={() => go('login')}
-                >
-                  Back to login
                 </button>
               </div>
             </form>
