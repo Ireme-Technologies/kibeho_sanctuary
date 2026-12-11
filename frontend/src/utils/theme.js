@@ -4,14 +4,27 @@
  */
 
 export const DEFAULT_THEME = {
+  primaryColor: '#2f3519',
+  secondaryColor: '#9a4d28',
+  headingFont: 'Fraunces',
+  bodyFont: 'Epilogue',
+}
+
+/* The first design's defaults, still stored on sites that never changed the theme.
+   Treat them as "not customised" so those sites get the current design. */
+const LEGACY_DEFAULTS = {
   primaryColor: '#1a365d',
   secondaryColor: '#4aa3e0',
   headingFont: 'Libre Baskerville',
   bodyFont: 'Source Sans 3',
 }
+const pick = (raw, key) =>
+  String(raw[key] || '').trim().toLowerCase() === LEGACY_DEFAULTS[key].toLowerCase() ? '' : raw[key]
 
 /** Curated Google Fonts for the font pickers (admin can still type any family). */
 export const GOOGLE_FONT_OPTIONS = [
+  'Fraunces',
+  'Epilogue',
   'Libre Baskerville',
   'Source Sans 3',
   'Playfair Display',
@@ -38,10 +51,10 @@ export const CUSTOM_FONT_VALUE = '__custom__'
 
 export function normalizeTheme(raw = {}) {
   return {
-    primaryColor: sanitizeHex(raw.primaryColor, DEFAULT_THEME.primaryColor),
-    secondaryColor: sanitizeHex(raw.secondaryColor, DEFAULT_THEME.secondaryColor),
-    headingFont: String(raw.headingFont || DEFAULT_THEME.headingFont).trim() || DEFAULT_THEME.headingFont,
-    bodyFont: String(raw.bodyFont || DEFAULT_THEME.bodyFont).trim() || DEFAULT_THEME.bodyFont,
+    primaryColor: sanitizeHex(pick(raw, 'primaryColor'), DEFAULT_THEME.primaryColor),
+    secondaryColor: sanitizeHex(pick(raw, 'secondaryColor'), DEFAULT_THEME.secondaryColor),
+    headingFont: String(pick(raw, 'headingFont') || DEFAULT_THEME.headingFont).trim() || DEFAULT_THEME.headingFont,
+    bodyFont: String(pick(raw, 'bodyFont') || DEFAULT_THEME.bodyFont).trim() || DEFAULT_THEME.bodyFont,
   }
 }
 

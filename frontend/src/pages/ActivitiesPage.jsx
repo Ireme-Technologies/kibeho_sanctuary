@@ -21,7 +21,7 @@ export default function ActivitiesPage() {
         className={styles.hero}
         style={heroBackgroundStyle(
           heroImage,
-          'linear-gradient(120deg, rgba(18,40,71,.88), rgba(26,54,93,.5))',
+          'linear-gradient(120deg, rgba(36,41,19,.88), rgba(47,53,25,.5))',
         )}
       >
         <div className="container">

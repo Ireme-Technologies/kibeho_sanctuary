@@ -36,7 +36,7 @@ export default function HomeActivities() {
   if (!items.length) return null
 
   return (
-    <section className={styles.section} aria-labelledby="home-activities-heading" ref={ref}>
+    <section className={`hill ${styles.section}`} aria-labelledby="home-activities-heading" ref={ref}>
       <div className="container">
         <div className={`${styles.intro} ${inView ? styles.visible : ''}`}>
           <h2 id="home-activities-heading" className={styles.heading}>

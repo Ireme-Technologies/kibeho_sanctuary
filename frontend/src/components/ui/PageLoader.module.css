@@ -32,13 +32,13 @@
 .tag {
   font-size: 0.82rem;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(239, 230, 213, 0.78);
 }
 
 .bar {
   width: 120px;
   height: 2px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(239, 230, 213, 0.18);
   position: relative;
   overflow: hidden;
 }

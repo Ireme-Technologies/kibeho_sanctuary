@@ -28,9 +28,9 @@
   inset: 0;
   background: linear-gradient(
     160deg,
-    rgba(10, 10, 10, 0.86) 0%,
-    rgba(20, 20, 20, 0.74) 50%,
-    rgba(10, 10, 10, 0.9) 100%
+    rgba(30, 34, 16, 0.86) 0%,
+    rgba(30, 34, 16, 0.74) 50%,
+    rgba(30, 34, 16, 0.9) 100%
   );
 }
 
@@ -63,16 +63,16 @@
 }
 
 .breadcrumbLink {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(239, 230, 213, 0.82);
   transition: color var(--transition-base);
 }
 
 .breadcrumbLink:hover {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(239, 230, 213, 0.85);
 }
 
 .breadcrumbSep {
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(239, 230, 213, 0.82);
   font-size: 10px;
 }
 
@@ -122,7 +122,7 @@
 .subline {
   font-family: var(--font-body);
   font-size: clamp(15px, 1.4vw, 18px);
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(239, 230, 213, 0.72);
   line-height: var(--lh-body);
   max-width: 440px;
   margin-bottom: var(--space-lg);
@@ -140,7 +140,7 @@
   align-items: center;
   gap: var(--space-xs);
   padding: 0.6rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(239, 230, 213, 0.25);
   border-radius: 999px;
   font-family: var(--font-body);
   font-size: var(--fs-small);
@@ -152,7 +152,7 @@
 
 .chip:hover {
   border-color: var(--color-gold);
-  background-color: rgba(212, 175, 55, 0.08);
+  background-color: rgba(192,142,58, 0.08);
   color: var(--color-gold);
 }
 

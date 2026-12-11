@@ -81,7 +81,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(18, 40, 71, 0.28), transparent 45%);
+  background: linear-gradient(to top, rgba(36,41,19, 0.28), transparent 45%);
   opacity: 0.65;
   pointer-events: none;
 }

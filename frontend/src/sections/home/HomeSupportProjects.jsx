@@ -26,7 +26,7 @@ export default function HomeSupportProjects() {
   if (!cards.length) return null
 
   return (
-    <section className={styles.band} ref={parallaxRef} aria-labelledby="home-give-heading">
+    <section className={`hill ${styles.band}`} ref={parallaxRef} aria-labelledby="home-give-heading">
       <div className={styles.parallaxBg} aria-hidden="true">
         <div
           className={styles.bgImage}

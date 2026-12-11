@@ -23,22 +23,22 @@
   height: 2.15rem;
   padding: 0;
   border: 1px solid #e4d8c8;
-  background: #fff;
-  color: var(--color-navy, #1a365d);
+  background: var(--color-white);
+  color: var(--color-navy, var(--color-navy));
 }
 
 .ghostBtn {
   padding: 0.55rem 0.95rem;
-  border: 1px solid var(--color-navy, #1a365d);
-  background: #fff;
-  color: var(--color-navy, #1a365d);
+  border: 1px solid var(--color-navy, var(--color-navy));
+  background: var(--color-white);
+  color: var(--color-navy, var(--color-navy));
 }
 
 .solidBtn {
   padding: 0.85rem 1.2rem;
   border: 0;
-  background: var(--color-navy, #1a365d);
-  color: #fff;
+  background: var(--color-navy, var(--color-navy));
+  color: var(--color-white);
 }
 
 .iconBtn:hover,
@@ -49,9 +49,9 @@
 
 .copyBtn {
   padding: 0.3rem 0.7rem;
-  border: 1px solid #d7dde8;
-  background: #fff;
-  color: var(--color-navy, #1a365d);
+  border: 1px solid #e0d0b4;
+  background: var(--color-white);
+  color: var(--color-navy, var(--color-navy));
   font-size: 0.82rem;
 }
 
@@ -73,12 +73,12 @@
   gap: 0.15rem;
   width: 100%;
   padding: 0.9rem 1rem;
-  border: 1px solid #eadfce;
+  border: 1px solid var(--color-sand-line);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
   text-align: left;
   cursor: pointer;
-  color: var(--color-navy, #1a365d);
+  color: var(--color-navy, var(--color-navy));
   font: inherit;
   appearance: none;
 }
@@ -94,33 +94,33 @@
 }
 
 .choice span {
-  color: var(--color-gray-text, #5b6573);
+  color: var(--color-gray-text, var(--color-gray-text));
   font-size: 0.85rem;
 }
 
 .choiceActive {
-  border-color: var(--color-navy, #1a365d);
+  border-color: var(--color-navy, var(--color-navy));
   background: #f7f1e6;
-  box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.06);
+  box-shadow: 0 0 0 3px rgba(47,53,25, 0.06);
 }
 
 .method {
   padding: 1rem 1.05rem;
   border-radius: 16px;
-  background: #fff;
-  border: 1px solid #eadfce;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-line);
 }
 
 .momo {
   background:
-    radial-gradient(circle at 100% 0, rgba(212, 168, 83, 0.22), transparent 46%),
-    #fffdf8;
+    radial-gradient(circle at 100% 0, rgba(192,142,58, 0.22), transparent 46%),
+    var(--color-white);
 }
 
 .online {
   background:
-    radial-gradient(circle at 0 0, rgba(74, 163, 224, 0.16), transparent 42%),
-    #fff;
+    radial-gradient(circle at 0 0, rgba(154,77,40, 0.16), transparent 42%),
+    var(--color-white);
 }
 
 .methodHead {
@@ -136,20 +136,20 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 50%;
-  background: var(--color-navy, #1a365d);
-  color: #fff;
+  background: var(--color-navy, var(--color-navy));
+  color: var(--color-white);
   flex-shrink: 0;
 }
 
 .methodHead h3 {
   margin: 0;
   font-size: 1rem;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
 }
 
 .methodHead p {
   margin: 0.1rem 0 0;
-  color: var(--color-gray-text, #5b6573);
+  color: var(--color-gray-text, var(--color-gray-text));
   font-size: 0.88rem;
 }
 
@@ -159,7 +159,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: clamp(1.2rem, 3vw, 1.5rem);
   letter-spacing: 0.05em;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
 }
 
 .actions {
@@ -192,7 +192,7 @@
 
 .account strong {
   display: block;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
 }
 
 .formCard {
@@ -201,10 +201,10 @@
   padding: 1.5rem 1.4rem 1.6rem;
   border-radius: 22px;
   background:
-    radial-gradient(circle at 0 0, rgba(212, 168, 83, 0.12), transparent 36%),
-    #fffdf9;
-  border: 1px solid #eadfce;
-  box-shadow: 0 16px 36px rgba(26, 54, 93, 0.07);
+    radial-gradient(circle at 0 0, rgba(192,142,58, 0.12), transparent 36%),
+    var(--color-white);
+  border: 1px solid var(--color-sand-line);
+  box-shadow: 0 16px 36px rgba(47,53,25, 0.07);
 }
 
 .formHead {
@@ -215,13 +215,13 @@
   gap: 0.65rem 1rem;
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #eadfce;
+  border-bottom: 1px solid var(--color-sand-line);
 }
 
 .formHead h2 {
   margin: 0;
   font-size: 1.45rem;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
 }
 
 .headMeta {
@@ -235,8 +235,8 @@
   align-items: center;
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: var(--color-navy, #1a365d);
-  color: #fff;
+  background: var(--color-navy, var(--color-navy));
+  color: var(--color-white);
   font-weight: 700;
   font-size: 0.92rem;
 }
@@ -251,7 +251,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
   font-weight: 700;
 }
 
@@ -261,8 +261,8 @@
   gap: 0.35rem;
   padding: 0.2rem;
   border-radius: 999px;
-  background: #fff;
-  border: 1px solid #eadfce;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-line);
 }
 
 .stepper button {
@@ -271,7 +271,7 @@
   border: 0;
   border-radius: 50%;
   background: #f4ead8;
-  color: var(--color-navy, #1a365d);
+  color: var(--color-navy, var(--color-navy));
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
@@ -298,7 +298,7 @@
 
 .field label {
   font-weight: 700;
-  color: var(--color-navy-deep, #1a365d);
+  color: var(--color-navy-deep, var(--color-navy));
 }
 
 .field input,
@@ -306,8 +306,8 @@
   width: 100%;
   border: 0;
   border-radius: 12px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #eadfce;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-sand-line);
   padding: 0.75rem 0.85rem;
   font: inherit;
 }
@@ -320,7 +320,7 @@
 .field input:focus,
 .field textarea:focus {
   outline: none;
-  box-shadow: inset 0 0 0 2px var(--color-navy, #1a365d);
+  box-shadow: inset 0 0 0 2px var(--color-navy, var(--color-navy));
 }
 
 .error {
@@ -348,20 +348,20 @@
   justify-content: center;
   gap: 0.4rem;
   padding: 0.7rem 0.6rem;
-  border: 1px solid #eadfce;
+  border: 1px solid var(--color-sand-line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--color-white);
   cursor: pointer;
   font-weight: 700;
-  color: var(--color-navy, #1a365d);
+  color: var(--color-navy, var(--color-navy));
 }
 
 .channel input {
-  accent-color: var(--color-navy, #1a365d);
+  accent-color: var(--color-navy, var(--color-navy));
 }
 
 .channelActive {
-  border-color: var(--color-navy, #1a365d);
+  border-color: var(--color-navy, var(--color-navy));
   background: #f7f1e6;
 }
 
@@ -374,19 +374,19 @@
 
 .amountChip {
   padding: 0.45rem 0.8rem;
-  border: 1px solid #eadfce;
+  border: 1px solid var(--color-sand-line);
   border-radius: 999px;
-  background: #fff;
-  color: var(--color-navy, #1a365d);
+  background: var(--color-white);
+  color: var(--color-navy, var(--color-navy));
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
 .amountChipActive {
-  border-color: var(--color-navy, #1a365d);
-  background: var(--color-navy, #1a365d);
-  color: #fff;
+  border-color: var(--color-navy, var(--color-navy));
+  background: var(--color-navy, var(--color-navy));
+  color: var(--color-white);
 }
 
 .submit {

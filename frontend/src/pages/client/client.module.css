@@ -13,12 +13,12 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--color-navy);
   background: #121212;
 }
 
 .brand {
-  color: #d4af37;
+  color: var(--color-ochre);
   font-weight: 700;
   text-decoration: none;
 }
@@ -37,7 +37,7 @@
 
 .nav a.active,
 .nav a:hover {
-  color: #d4af37;
+  color: var(--color-ochre);
 }
 
 .userBox {
@@ -49,9 +49,9 @@
 
 .userBox button {
   appearance: none;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--color-ochre);
   background: transparent;
-  color: #d4af37;
+  color: var(--color-ochre);
   border-radius: 6px;
   padding: 0.4rem 0.7rem;
   cursor: pointer;
@@ -74,14 +74,14 @@
 }
 
 .footer a {
-  color: #d4af37;
+  color: var(--color-ochre);
   text-decoration: none;
   font-weight: 600;
 }
 
 .card {
   background: #171717;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--color-navy);
   border-radius: 10px;
   padding: 1.25rem;
 }
@@ -99,7 +99,7 @@
 .table td {
   text-align: left;
   padding: 0.7rem 0.4rem;
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 1px solid var(--color-navy);
   font-size: 0.9rem;
   vertical-align: top;
 }
@@ -111,8 +111,8 @@
 
 .btn {
   appearance: none;
-  border: 1px solid #d4af37;
-  background: #d4af37;
+  border: 1px solid var(--color-ochre);
+  background: var(--color-ochre);
   color: #111;
   padding: 0.55rem 0.9rem;
   border-radius: 6px;
@@ -126,7 +126,7 @@
 
 .btnSecondary {
   background: transparent;
-  color: #d4af37;
+  color: var(--color-ochre);
 }
 
 .form {
@@ -144,7 +144,7 @@
 .field select {
   background: #0f0f0f;
   border: 1px solid #333;
-  color: #fff;
+  color: var(--color-white);
   border-radius: 6px;
   padding: 0.65rem 0.75rem;
   font: inherit;
@@ -173,7 +173,7 @@
 
 .authCard h1 {
   margin: 0 0 0.35rem;
-  color: #d4af37;
+  color: var(--color-ochre);
 }
 
 .thread {
@@ -190,7 +190,7 @@
 }
 
 .bubbleAdmin {
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(192,142,58, 0.08);
 }
 
 .bubble p {
@@ -207,5 +207,5 @@
 }
 
 .docList a {
-  color: #d4af37;
+  color: var(--color-ochre);
 }

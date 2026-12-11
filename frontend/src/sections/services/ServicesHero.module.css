@@ -28,9 +28,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(10, 10, 10, 0.9) 0%,
-    rgba(10, 10, 10, 0.68) 42%,
-    rgba(10, 10, 10, 0.3) 100%
+    rgba(30, 34, 16, 0.9) 0%,
+    rgba(30, 34, 16, 0.68) 42%,
+    rgba(30, 34, 16, 0.3) 100%
   );
 }
 
@@ -63,7 +63,7 @@
 }
 
 .breadcrumbLink {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(239, 230, 213, 0.72);
   transition: color var(--transition-base);
 }
 
@@ -72,7 +72,7 @@
 }
 
 .breadcrumbSep {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(239, 230, 213, 0.82);
 }
 
 .breadcrumbCurrent {
@@ -112,7 +112,7 @@
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.3vw, 1.08rem);
   line-height: var(--lh-body);
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(239, 230, 213, 0.84);
   max-width: 58ch;
 }
 

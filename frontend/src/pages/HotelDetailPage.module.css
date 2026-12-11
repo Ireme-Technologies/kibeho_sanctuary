@@ -108,7 +108,7 @@
   overflow: hidden;
   background: var(--color-white);
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(18, 40, 71, 0.08);
+  box-shadow: 0 1px 4px rgba(36,41,19, 0.08);
 }
 
 .thumb img {
@@ -129,7 +129,7 @@
   padding: 1.35rem 1.35rem 1.45rem;
   border-radius: 18px;
   background: var(--color-white);
-  box-shadow: 0 10px 30px rgba(18, 40, 71, 0.08);
+  box-shadow: 0 10px 30px rgba(36,41,19, 0.08);
 }
 
 .eyebrow {

@@ -38,7 +38,7 @@ export default function Footer() {
   const socials = getVisibleSocials(company.socials)
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`hill ${styles.footer}`}>
       <div className={`container ${styles.ctaBand}`}>
         <div className={styles.ctaPlace}>
           <div className={styles.locationRow}>

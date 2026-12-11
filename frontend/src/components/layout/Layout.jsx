@@ -88,7 +88,7 @@ export default function Layout({ hasHero = false }) {
   }, [pathname, pathOnly, company?.name, section, t, locale, pages, defaultLocale])
 
   return (
-    <div className={styles.page} ref={pageRef}>
+    <div className={`site-public ${styles.page}`} ref={pageRef}>
       <Navbar hasHero={hasHero} />
       <main className={`${styles.main} ${!hasHero ? styles.withOffset : ''}`}>
         <Outlet />

@@ -12,7 +12,7 @@
   position: absolute;
   inset: -10%;
   z-index: 0;
-  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1.5px);
+  background-image: radial-gradient(rgba(192,142,58, 0.12) 1px, transparent 1.5px);
   background-size: 36px 36px;
   pointer-events: none;
 }
@@ -37,7 +37,7 @@
   background-color: var(--color-white);
   border-radius: var(--radius-md);
   padding: clamp(1.75rem, 4vw, var(--space-xl));
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 60px rgba(30, 34, 16, 0.4);
 }
 
 .formEyebrow {
@@ -83,7 +83,7 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(30, 34, 16, 0.12);
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 0.9rem;
@@ -92,7 +92,7 @@
 
 .channelActive {
   border-color: var(--color-gold);
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(192,142,58, 0.12);
   color: var(--color-black);
 }
 
@@ -144,7 +144,7 @@
 .textarea:focus {
   border-color: var(--color-gold);
   background-color: var(--color-white);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 3px rgba(192,142,58, 0.15);
 }
 
 .inputError {
@@ -205,7 +205,7 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(10, 10, 10, 0.25);
+  border: 2px solid rgba(30, 34, 16, 0.25);
   border-top-color: var(--color-black);
   border-radius: 50%;
   animation: contactSpin 0.7s linear infinite;
@@ -246,13 +246,13 @@
 .infoCard {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(239, 230, 213, 0.05);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(239, 230, 213, 0.12);
   border-radius: var(--radius-md);
   padding: clamp(1.75rem, 4vw, var(--space-xl));
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 32px rgba(30, 34, 16, 0.35);
 }
 
 .infoCard::before {
@@ -314,7 +314,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(212, 175, 55, 0.12);
+  background: rgba(192,142,58, 0.12);
   border-radius: var(--radius-sm);
   color: var(--color-gold);
   flex-shrink: 0;
@@ -332,14 +332,14 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(239, 230, 213, 0.82);
 }
 
 .infoValue {
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(239, 230, 213, 0.9);
 }
 
 .infoValueLink {
@@ -347,7 +347,7 @@
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(239, 230, 213, 0.9);
   transition: color var(--transition-base);
 }
 
@@ -361,11 +361,11 @@
   gap: var(--space-sm);
   font-family: var(--font-body);
   font-size: var(--fs-small);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(239, 230, 213, 0.9);
 }
 
 .hoursDay {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(239, 230, 213, 0.82);
 }
 
 /* ── WHATSAPP BUTTON (gold, not green — on-brand) ────────── */
@@ -404,11 +404,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(239, 230, 213, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(239, 230, 213, 0.7);
   transition: border-color var(--transition-base), color var(--transition-base),
     background-color var(--transition-base);
 }
@@ -416,14 +416,14 @@
 .socialLink:hover {
   border-color: var(--color-gold);
   color: var(--color-gold);
-  background-color: rgba(212, 175, 55, 0.08);
+  background-color: rgba(192,142,58, 0.08);
 }
 
 /* ── RESPONSE NOTE ────────────────────────── */
 .responseNote {
   font-family: var(--font-body);
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(239, 230, 213, 0.82);
   line-height: var(--lh-body);
 }
 

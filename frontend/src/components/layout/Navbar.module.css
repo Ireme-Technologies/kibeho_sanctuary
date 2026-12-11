@@ -68,7 +68,7 @@
 }
 
 .occasionBadgeLive {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(239, 230, 213, 0.95);
 }
 
 .occasionBadgeLive::before {
@@ -152,7 +152,7 @@
 .topLink {
   font-size: 0.88rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(239, 230, 213, 0.9);
   transition: color var(--transition-base);
 }
 
@@ -195,8 +195,8 @@
 }
 
 .transparent {
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(26, 54, 93, 0.08);
+  background: rgba(239, 230, 213, 0.96);
+  border-bottom: 1px solid rgba(47,53,25, 0.08);
   backdrop-filter: blur(10px);
 }
 
@@ -344,7 +344,7 @@
 }
 
 .caretBtn:hover {
-  background: rgba(26, 54, 93, 0.06);
+  background: rgba(47,53,25, 0.06);
 }
 
 .navLink:hover,

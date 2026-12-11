@@ -93,7 +93,7 @@
   margin: 1.25em 0;
   padding: 0.85rem 1.1rem;
   border-left: 4px solid var(--color-sky);
-  background: color-mix(in srgb, var(--color-sky) 8%, white);
+  background: color-mix(in srgb, var(--color-sky) 8%, var(--color-white));
   color: var(--color-navy);
   font-style: italic;
 }
@@ -147,7 +147,7 @@
 }
 
 .richText th {
-  background: color-mix(in srgb, var(--color-navy) 8%, white);
+  background: color-mix(in srgb, var(--color-navy) 8%, var(--color-white));
   color: var(--color-navy);
   font-weight: 700;
 }
@@ -179,13 +179,13 @@
   overflow-x: auto;
   padding: 0.9rem 1rem;
   margin: 1.25em 0;
-  background: #0f1c2e;
-  color: #e8eef7;
+  background: #242913;
+  color: #e0d0b4;
   border-radius: 8px;
 }
 
 .richText code {
-  background: color-mix(in srgb, var(--color-navy) 8%, white);
+  background: color-mix(in srgb, var(--color-navy) 8%, var(--color-white));
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }

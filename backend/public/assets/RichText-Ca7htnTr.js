@@ -1,0 +1,1 @@
+import{j as i}from"./index-C1kjK_LQ.js";const s="_richText_1crd4_1",o={richText:s};function x({html:r,className:e="",as:n="div"}){const t=String(r||"").trim();return!t||t==="<p></p>"?null:i.jsx(n,{className:[o.richText,e].filter(Boolean).join(" "),dangerouslySetInnerHTML:{__html:t}})}export{x as R};

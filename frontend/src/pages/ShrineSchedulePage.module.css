@@ -31,7 +31,7 @@
   max-width: 42ch;
   font-size: 1.08rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(239, 230, 213, 0.9);
 }
 
 .body {
@@ -102,17 +102,17 @@
 }
 
 .dayCard {
-  border: 1px solid rgba(26, 54, 93, 0.12);
+  border: 1px solid rgba(47,53,25, 0.12);
   border-radius: var(--radius-md);
   background: var(--color-white);
-  box-shadow: 0 8px 24px rgba(18, 40, 71, 0.05);
+  box-shadow: 0 8px 24px rgba(36,41,19, 0.05);
   overflow: hidden;
 }
 
 .dayCardFeatured {
-  border-color: rgba(74, 163, 224, 0.45);
+  border-color: rgba(154,77,40, 0.45);
   box-shadow:
-    0 12px 28px rgba(18, 40, 71, 0.08),
+    0 12px 28px rgba(36,41,19, 0.08),
     inset 0 3px 0 var(--color-sky);
 }
 
@@ -122,8 +122,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1rem 1.1rem 0.75rem;
-  border-bottom: 1px solid rgba(26, 54, 93, 0.08);
-  background: linear-gradient(180deg, rgba(74, 163, 224, 0.08), transparent);
+  border-bottom: 1px solid rgba(47,53,25, 0.08);
+  background: linear-gradient(180deg, rgba(154,77,40, 0.08), transparent);
 }
 
 .dayHead h3 {
@@ -164,19 +164,19 @@
   align-items: start;
   padding: 0.85rem 0.9rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(26, 54, 93, 0.1);
+  border: 1px solid rgba(47,53,25, 0.1);
   background: #f7fafc;
 }
 
 .slot_sunday {
-  border-color: rgba(74, 163, 224, 0.45);
-  background: linear-gradient(135deg, rgba(74, 163, 224, 0.14), rgba(74, 163, 224, 0.04));
+  border-color: rgba(154,77,40, 0.45);
+  background: linear-gradient(135deg, rgba(154,77,40, 0.14), rgba(154,77,40, 0.04));
   box-shadow: inset 3px 0 0 var(--color-sky);
 }
 
 .slot_thursday {
-  border-color: rgba(26, 54, 93, 0.28);
-  background: linear-gradient(135deg, rgba(26, 54, 93, 0.08), rgba(255, 255, 255, 0.9));
+  border-color: rgba(47,53,25, 0.28);
+  background: linear-gradient(135deg, rgba(47,53,25, 0.08), rgba(239, 230, 213, 0.9));
   box-shadow: inset 3px 0 0 var(--color-navy);
 }
 
@@ -214,8 +214,8 @@
   width: 100vw;
   padding: clamp(2.25rem, 5vw, 3.5rem) 0;
   background:
-    radial-gradient(ellipse 60% 80% at 10% 20%, rgba(74, 163, 224, 0.22), transparent 50%),
-    linear-gradient(165deg, var(--color-navy-deep) 0%, var(--color-navy) 55%, #1e4575 100%);
+    radial-gradient(ellipse 60% 80% at 10% 20%, rgba(154,77,40, 0.22), transparent 50%),
+    linear-gradient(165deg, var(--color-navy-deep) 0%, var(--color-navy) 55%, #3d4424 100%);
   color: var(--color-white);
 }
 
@@ -231,7 +231,7 @@
 .annualIntro {
   margin: 0 0 1.5rem;
   max-width: 48rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(239, 230, 213, 0.86);
 }
 
 .calendarLink {
@@ -259,8 +259,8 @@
   min-height: 100%;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(239, 230, 213, 0.08);
+  border: 1px solid rgba(239, 230, 213, 0.14);
   color: inherit;
   text-decoration: none;
   transition:
@@ -271,8 +271,8 @@
 
 .annualCard:hover {
   transform: translateY(-3px);
-  border-color: rgba(126, 196, 240, 0.55);
-  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(192,142,58, 0.55);
+  background: rgba(239, 230, 213, 0.12);
 }
 
 .annualMedia {
@@ -306,8 +306,8 @@
 }
 
 .annualBadgeMuted {
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.92);
+  background: rgba(239, 230, 213, 0.14);
+  color: rgba(239, 230, 213, 0.92);
 }
 
 .annualBody h3 {
@@ -328,17 +328,17 @@
   margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(239, 230, 213, 0.82);
 }
 
 .guidelines {
   padding: clamp(1.75rem, 3vw, 2.25rem);
   border-radius: calc(var(--radius-md) + 2px);
-  border: 1px solid rgba(26, 54, 93, 0.12);
+  border: 1px solid rgba(47,53,25, 0.12);
   background:
-    linear-gradient(180deg, rgba(255, 248, 235, 0.85), #fff 40%),
+    linear-gradient(180deg, rgba(255, 248, 235, 0.85), var(--color-white) 40%),
     var(--color-white);
-  box-shadow: 0 14px 36px rgba(18, 40, 71, 0.06);
+  box-shadow: 0 14px 36px rgba(36,41,19, 0.06);
 }
 
 .guidelinesHead {
@@ -372,23 +372,23 @@
   align-items: start;
   padding: 1rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(26, 54, 93, 0.12);
+  border: 1px solid rgba(47,53,25, 0.12);
   background: var(--color-white);
 }
 
 .tone_caution {
   border-color: rgba(217, 119, 6, 0.35);
-  background: linear-gradient(135deg, rgba(255, 237, 213, 0.55), #fff);
+  background: linear-gradient(135deg, rgba(255, 237, 213, 0.55), var(--color-white));
 }
 
 .tone_alert {
   border-color: rgba(185, 28, 28, 0.3);
-  background: linear-gradient(135deg, rgba(254, 226, 226, 0.55), #fff);
+  background: linear-gradient(135deg, rgba(254, 226, 226, 0.55), var(--color-white));
 }
 
 .tone_info {
-  border-color: rgba(74, 163, 224, 0.4);
-  background: linear-gradient(135deg, rgba(224, 242, 254, 0.65), #fff);
+  border-color: rgba(154,77,40, 0.4);
+  background: linear-gradient(135deg, rgba(224, 208, 180, 0.65), var(--color-white));
 }
 
 .guideIcon {
@@ -399,7 +399,7 @@
   height: 2.5rem;
   border-radius: 0.7rem;
   color: var(--color-navy);
-  background: rgba(26, 54, 93, 0.08);
+  background: rgba(47,53,25, 0.08);
 }
 
 .tone_caution .guideIcon {
@@ -414,7 +414,7 @@
 
 .tone_info .guideIcon {
   color: var(--color-navy);
-  background: rgba(74, 163, 224, 0.18);
+  background: rgba(154,77,40, 0.18);
 }
 
 .guideImage {
@@ -468,7 +468,7 @@
 
 .btnGhost {
   color: var(--color-navy);
-  border: 1.5px solid rgba(26, 54, 93, 0.25);
+  border: 1.5px solid rgba(47,53,25, 0.25);
   background: transparent;
 }
 
@@ -484,7 +484,7 @@
 }
 
 .emptyLight {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(239, 230, 213, 0.78);
 }
 
 @media (max-width: 640px) {

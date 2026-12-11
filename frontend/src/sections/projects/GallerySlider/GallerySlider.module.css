@@ -48,7 +48,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(10, 10, 10, 0.55);
+  background: rgba(30, 34, 16, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--color-white);
@@ -76,7 +76,7 @@
   position: absolute;
   bottom: var(--space-md);
   right: var(--space-md);
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(30, 34, 16, 0.6);
   color: var(--color-white);
   font-family: var(--font-body);
   font-size: 0.75rem;

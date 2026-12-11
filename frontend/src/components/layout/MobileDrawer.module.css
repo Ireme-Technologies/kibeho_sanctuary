@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(30, 34, 16, 0.6);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-base);
@@ -49,7 +49,7 @@
   font-family: var(--font-heading);
   font-size: 1.3rem;
   color: var(--color-white);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(239, 230, 213, 0.15);
   padding-bottom: 0.75rem;
   transition: color var(--transition-base);
   width: 100%;
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(239, 230, 213, 0.15);
   padding-bottom: 0.75rem;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .subLink {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(239, 230, 213, 0.88);
   font-size: 1.12rem;
   font-weight: 600;
 }

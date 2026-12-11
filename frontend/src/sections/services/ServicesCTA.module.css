@@ -18,7 +18,7 @@
   width: 24rem;
   height: 24rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0) 70%);
+  background: radial-gradient(circle, rgba(192,142,58, 0.2) 0%, rgba(192,142,58, 0) 70%);
   pointer-events: none;
 }
 
@@ -72,7 +72,7 @@
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: var(--lh-body);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(239, 230, 213, 0.8);
   max-width: 54ch;
 }
 
@@ -108,8 +108,8 @@
 
 .btnSecondary {
   color: var(--color-white);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(239, 230, 213, 0.24);
+  background-color: rgba(239, 230, 213, 0.04);
 }
 
 .btnSecondary:hover {

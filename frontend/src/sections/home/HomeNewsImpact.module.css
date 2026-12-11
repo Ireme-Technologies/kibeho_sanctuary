@@ -121,7 +121,7 @@
   display: inline-flex;
   padding: 0.9rem 1.4rem;
   background: var(--color-navy);
-  color: white;
+  color: var(--color-white);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
