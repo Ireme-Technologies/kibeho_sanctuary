@@ -85,7 +85,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(36,41,19, 0.88), transparent 55%);
+  background: linear-gradient(to top, rgba(18, 40, 71, 0.88), transparent 55%);
 }
 
 .cardTitle {

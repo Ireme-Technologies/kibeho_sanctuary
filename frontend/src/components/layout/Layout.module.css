@@ -9,6 +9,13 @@
   flex: 0 0 auto;
   width: 100%;
   min-width: 0;
+  /* The footer's hill line rises over the end of the page (see .hill in globals.css). */
+  margin-bottom: calc(var(--hill) * -1);
+}
+
+/* Here the overlap comes from the main area above (margin-top: auto keeps short pages full height). */
+.page > footer.hill {
+  margin-top: auto;
 }
 
 /* Short pages pin the footer to the bottom. The space stays below the

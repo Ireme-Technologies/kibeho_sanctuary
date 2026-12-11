@@ -4,7 +4,7 @@
  */
 
 export const DEFAULT_THEME = {
-  primaryColor: '#2f3519',
+  primaryColor: '#1a365d',
   secondaryColor: '#9a4d28',
   headingFont: 'Fraunces',
   bodyFont: 'Epilogue',
@@ -13,13 +13,12 @@ export const DEFAULT_THEME = {
 /* The first design's defaults, still stored on sites that never changed the theme.
    Treat them as "not customised" so those sites get the current design. */
 const LEGACY_DEFAULTS = {
-  primaryColor: '#1a365d',
   secondaryColor: '#4aa3e0',
   headingFont: 'Libre Baskerville',
   bodyFont: 'Source Sans 3',
 }
 const pick = (raw, key) =>
-  String(raw[key] || '').trim().toLowerCase() === LEGACY_DEFAULTS[key].toLowerCase() ? '' : raw[key]
+  LEGACY_DEFAULTS[key] && String(raw[key] || '').trim().toLowerCase() === LEGACY_DEFAULTS[key].toLowerCase() ? '' : raw[key]
 
 /** Curated Google Fonts for the font pickers (admin can still type any family). */
 export const GOOGLE_FONT_OPTIONS = [

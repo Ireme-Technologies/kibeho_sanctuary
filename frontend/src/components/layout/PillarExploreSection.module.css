@@ -4,7 +4,7 @@
   background:
     linear-gradient(180deg, rgba(239, 230, 213, 0.65) 0%, rgba(239, 230, 213, 1) 42%),
     var(--color-white);
-  border-top: 1px solid rgba(47,53,25, 0.08);
+  border-top: 1px solid rgba(26, 54, 93, 0.08);
 }
 
 .section::before {
@@ -25,10 +25,10 @@
   position: relative;
   border-radius: calc(var(--radius-sm) + 4px);
   background: var(--color-white);
-  border: 1px solid rgba(47,53,25, 0.1);
+  border: 1px solid rgba(26, 54, 93, 0.1);
   box-shadow:
-    0 18px 48px rgba(36,41,19, 0.08),
-    0 2px 8px rgba(36,41,19, 0.04);
+    0 18px 48px rgba(18, 40, 71, 0.08),
+    0 2px 8px rgba(18, 40, 71, 0.04);
   overflow: hidden;
 }
 
@@ -103,8 +103,8 @@
   padding: 1.25rem;
   background: linear-gradient(
     180deg,
-    rgba(36,41,19, 0) 35%,
-    rgba(36,41,19, 0.55) 100%
+    rgba(18, 40, 71, 0) 35%,
+    rgba(18, 40, 71, 0.55) 100%
   );
   opacity: 0;
   transition: opacity var(--transition-base);
@@ -127,7 +127,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 8px 24px rgba(36,41,19, 0.18);
+  box-shadow: 0 8px 24px rgba(18, 40, 71, 0.18);
 }
 
 .mapWrap {
@@ -166,7 +166,7 @@
   display: flex;
   flex-direction: column;
   padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.35rem, 2.5vw, 2rem);
-  background: linear-gradient(165deg, rgba(36,41,19, 0.03) 0%, rgba(239, 230, 213, 1) 55%);
+  background: linear-gradient(165deg, rgba(18, 40, 71, 0.03) 0%, rgba(239, 230, 213, 1) 55%);
 }
 
 .eyebrow {
@@ -220,12 +220,12 @@
   padding: 0.72rem 0.9rem;
   border-radius: var(--radius-sm);
   background: var(--color-white);
-  border: 1px solid rgba(47,53,25, 0.1);
+  border: 1px solid rgba(26, 54, 93, 0.1);
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--color-navy);
   text-decoration: none;
-  box-shadow: 0 1px 4px rgba(36,41,19, 0.04);
+  box-shadow: 0 1px 4px rgba(18, 40, 71, 0.04);
   transition:
     background var(--transition-base),
     border-color var(--transition-base),
@@ -249,7 +249,7 @@
   border-color: var(--color-navy);
   color: var(--color-white);
   transform: translateX(3px);
-  box-shadow: 0 8px 18px rgba(36,41,19, 0.14);
+  box-shadow: 0 8px 18px rgba(18, 40, 71, 0.14);
 }
 
 .link:hover .linkIcon {
@@ -268,7 +268,7 @@
   background: var(--color-navy);
   border-color: var(--color-navy);
   color: var(--color-white);
-  box-shadow: 0 8px 18px rgba(36,41,19, 0.14);
+  box-shadow: 0 8px 18px rgba(18, 40, 71, 0.14);
 }
 
 @media (max-width: 960px) {

@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
-  background: rgba(30, 34, 16, 0.6);
+  background: rgba(10, 22, 38, 0.6);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-base);

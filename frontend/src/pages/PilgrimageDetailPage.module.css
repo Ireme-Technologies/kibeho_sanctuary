@@ -8,7 +8,7 @@
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   background:
     linear-gradient(160deg, rgba(239, 230, 213, 0.08), transparent 46%),
-    linear-gradient(135deg, #3d4424 0%, #3d4424 100%);
+    linear-gradient(135deg, #243f6b 0%, #243f6b 100%);
   color: var(--color-white);
 }
 
@@ -407,7 +407,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 3.2rem;
   line-height: 1;
-  color: rgba(47,53,25, 0.12);
+  color: rgba(26, 54, 93, 0.12);
 }
 
 .voiceTitle {

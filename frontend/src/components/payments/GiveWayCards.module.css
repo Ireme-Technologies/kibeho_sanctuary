@@ -57,7 +57,7 @@
   background: linear-gradient(165deg, rgba(154,77,40, 0.12), rgba(154,77,40, 0.04));
   box-shadow:
     inset 3px 0 0 var(--color-sky),
-    0 8px 20px rgba(36,41,19, 0.08);
+    0 8px 20px rgba(18, 40, 71, 0.08);
 }
 
 .page .cardActive .iconWrap {

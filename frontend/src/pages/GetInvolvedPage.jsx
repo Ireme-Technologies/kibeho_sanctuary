@@ -46,7 +46,7 @@ export default function GetInvolvedPage() {
         className={styles.hero}
         style={heroBackgroundStyle(
           heroImage,
-          'linear-gradient(120deg, rgba(36,41,19,.9), rgba(47,53,25,.62))',
+          'linear-gradient(120deg, rgba(18, 40, 71,.9), rgba(26, 54, 93,.62))',
         )}
       >
         <div className="container">

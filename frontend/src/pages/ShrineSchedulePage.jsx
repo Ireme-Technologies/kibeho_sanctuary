@@ -196,7 +196,7 @@ export default function ShrineSchedulePage() {
         className={styles.hero}
         style={heroBackgroundStyle(
           heroImage,
-          'linear-gradient(120deg, rgba(36,41,19, 0.92), rgba(47,53,25, 0.58))',
+          'linear-gradient(120deg, rgba(18, 40, 71, 0.92), rgba(26, 54, 93, 0.58))',
         )}
       >
         <div className="container">

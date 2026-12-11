@@ -173,7 +173,7 @@
 
 .relatedCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(30, 34, 16, 0.14);
+  box-shadow: 0 16px 36px rgba(10, 22, 38, 0.14);
 }
 
 .relatedImageWrapper {
@@ -191,7 +191,7 @@
 .relatedOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(30, 34, 16, 0.08), rgba(30, 34, 16, 0.45));
+  background: linear-gradient(180deg, rgba(10, 22, 38, 0.08), rgba(10, 22, 38, 0.45));
 }
 
 .relatedInfo {

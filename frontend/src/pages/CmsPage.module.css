@@ -15,7 +15,7 @@
   overflow: hidden;
   padding: clamp(4.5rem, 11vh, 7.5rem) 0 clamp(2.5rem, 6vh, 4rem);
   background-color: var(--color-navy-deep);
-  background-image: linear-gradient(120deg, rgba(36,41,19, 0.9), rgba(47,53,25, 0.55));
+  background-image: linear-gradient(120deg, rgba(18, 40, 71, 0.9), rgba(26, 54, 93, 0.55));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -102,7 +102,7 @@
 .linkCard:hover {
   border-color: var(--color-sky);
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(36,41,19, 0.08);
+  box-shadow: 0 12px 28px rgba(18, 40, 71, 0.08);
 }
 
 .linkMedia {
@@ -314,7 +314,7 @@
   border-radius: 18px;
   background: var(--color-white);
   border: 1px solid var(--color-sand-line);
-  box-shadow: 0 8px 22px rgba(36,41,19, 0.06);
+  box-shadow: 0 8px 22px rgba(18, 40, 71, 0.06);
 }
 
 .routeCard h3 {
@@ -443,7 +443,7 @@
   overflow: hidden;
   border-radius: 18px;
   background: #efe8dc;
-  box-shadow: 0 12px 28px rgba(36,41,19, 0.08);
+  box-shadow: 0 12px 28px rgba(18, 40, 71, 0.08);
 }
 
 .historyFigure img {
@@ -712,7 +712,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
-  background: #242913;
+  background: #122847;
 }
 
 .youtubeThumb img {
@@ -731,7 +731,7 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: rgba(36,41,19, 0.85);
+  background: rgba(18, 40, 71, 0.85);
   color: var(--color-white);
 }
 
@@ -762,7 +762,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(30,34,16, 0.72);
+  background: rgba(10, 22, 38, 0.72);
   cursor: pointer;
 }
 
@@ -770,7 +770,7 @@
   position: relative;
   z-index: 1;
   width: min(920px, 100%);
-  background: #242913;
+  background: #122847;
   color: var(--color-white);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -889,14 +889,14 @@
   gap: 0.5rem;
   padding: 0.65rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(36,41,19, 0.12);
-  color: var(--color-primary, #242913);
+  border: 1px solid rgba(18, 40, 71, 0.12);
+  color: var(--color-primary, #122847);
   text-decoration: none;
   font-weight: 600;
 }
 
 .socialLink:hover {
-  background: rgba(36,41,19, 0.05);
+  background: rgba(18, 40, 71, 0.05);
 }
 
 @media (max-width: 900px) {

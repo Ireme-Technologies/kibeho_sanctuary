@@ -165,8 +165,8 @@
   /* Layered shadow: gold tint + black offset + soft ambient drop */
   box-shadow:
     6px 6px 0 rgba(192,142,58, 0.15),
-    12px 12px 0 rgba(30, 34, 16, 0.10),
-    0 32px 64px rgba(30, 34, 16, 0.12);
+    12px 12px 0 rgba(10, 22, 38, 0.10),
+    0 32px 64px rgba(10, 22, 38, 0.12);
 }
 
 /* ── IMAGE ────────────────────────────────── */

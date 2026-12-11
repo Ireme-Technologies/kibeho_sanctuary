@@ -28,8 +28,8 @@
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(30, 34, 16, 0.92) 0%,
-    rgba(30, 34, 16, 0.88) 100%
+    rgba(10, 22, 38, 0.92) 0%,
+    rgba(10, 22, 38, 0.88) 100%
   );
 }
 
@@ -162,7 +162,7 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(239, 230, 213, 0.12);
-  box-shadow: 0 8px 32px rgba(30, 34, 16, 0.35);
+  box-shadow: 0 8px 32px rgba(10, 22, 38, 0.35);
   transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury),
     border-color 0.4s ease;
 }
@@ -181,7 +181,7 @@
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(192,142,58, 0.18), 0 8px 32px rgba(30, 34, 16, 0.4);
+  box-shadow: 0 12px 40px rgba(192,142,58, 0.18), 0 8px 32px rgba(10, 22, 38, 0.4);
   border-color: rgba(192,142,58, 0.35);
 }
 
@@ -275,7 +275,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 0 4px rgba(154,77,40, 0.18), 0 8px 24px rgba(30, 34, 16, 0.3);
+  box-shadow: 0 0 0 4px rgba(154,77,40, 0.18), 0 8px 24px rgba(10, 22, 38, 0.3);
   overflow: hidden;
 }
 

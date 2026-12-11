@@ -82,8 +82,8 @@ export default function WelcomePage() {
         className={`${styles.hero} ${data.heroCompact ? styles.heroCompact : ''}`}
         style={{
           backgroundImage: heroImage
-            ? `linear-gradient(120deg, rgba(36,41,19,.88), rgba(47,53,25,.52)), url(${heroImage})`
-            : 'linear-gradient(120deg, rgba(36,41,19,.88), rgba(47,53,25,.52))',
+            ? `linear-gradient(120deg, rgba(18, 40, 71,.88), rgba(26, 54, 93,.52)), url(${heroImage})`
+            : 'linear-gradient(120deg, rgba(18, 40, 71,.88), rgba(26, 54, 93,.52))',
         }}
       >
         <div className="container">

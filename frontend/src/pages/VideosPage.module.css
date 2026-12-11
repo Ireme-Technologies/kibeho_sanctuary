@@ -50,12 +50,12 @@
   display: grid;
   place-items: center;
   color: var(--color-white);
-  background: rgba(36,41,19, 0.28);
+  background: rgba(18, 40, 71, 0.28);
   transition: background var(--transition-base);
 }
 
 .thumbBtn:hover .playBadge {
-  background: rgba(36,41,19, 0.45);
+  background: rgba(18, 40, 71, 0.45);
 }
 
 .body {
@@ -148,7 +148,7 @@
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgba(36,41,19, 0.72);
+  background: rgba(18, 40, 71, 0.72);
   cursor: pointer;
 }
 
