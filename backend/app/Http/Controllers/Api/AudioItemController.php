@@ -17,7 +17,7 @@ class AudioItemController extends Controller
         $locale = Locale::fromRequest($request);
         $query = AudioItem::query()->orderBy('sort_order')->orderByDesc('published_at')->orderBy('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -35,7 +35,7 @@ class AudioItemController extends Controller
         $locale = Locale::fromRequest($request);
         $query = AudioItem::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

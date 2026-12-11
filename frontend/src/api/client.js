@@ -50,6 +50,10 @@ export async function api(path, options = {}) {
     ...options.headers,
   }
 
+  // An administrator testing another staff member's screens (see AdminLayout).
+  const actAs = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('kibeho.actAs') : null
+  if (actAs && path.startsWith('/api/')) headers['X-Act-As'] = actAs
+
   const xsrf = getCookie('XSRF-TOKEN')
   if (xsrf) headers['X-XSRF-TOKEN'] = xsrf
 
@@ -70,7 +74,19 @@ export async function api(path, options = {}) {
     throw error
   }
 
+  // The page was open longer than the session: refresh the token and send once more.
+  if (response.status === 419 && !options.retried) {
+    await ensureCsrf()
+    return api(path, { ...options, retried: true })
+  }
+
   if (response.status === 204) return null
+
+  // An editor's save was queued for a publisher, not put live (see notifyFlash).
+  if (response.headers.get('X-Review') === 'pending') {
+    window.cmsReviewPending = Date.now()
+    window.dispatchEvent(new Event('cms:review-changed'))
+  }
 
   const data = await response.json().catch(() => ({}))
 

@@ -66,6 +66,9 @@ const TranslationsAdminPage = lazy(() => import('@admin/TranslationsAdminPage'))
 const EnquiriesAdminPage = lazy(() => import('@admin/EnquiriesAdminPage'))
 const GalleryAdminPage = lazy(() => import('@admin/GalleryAdminPage'))
 const HomeHeroAdminPage = lazy(() => import('@admin/HomeHeroAdminPage'))
+const ReviewAdminPage = lazy(() => import('@admin/ReviewAdminPage'))
+const TranslationStatusAdminPage = lazy(() => import('@admin/TranslationStatusAdminPage'))
+const FormRoutingAdminPage = lazy(() => import('@admin/FormRoutingAdminPage'))
 const UsersAdminPage = lazy(() => import('@admin/UsersAdminPage'))
 const AccountAdminPage = lazy(() => import('@admin/AccountAdminPage'))
 const AuditAdminPage = lazy(() => import('@admin/AuditAdminPage'))
@@ -314,6 +317,9 @@ const router = createBrowserRouter([
       { path: 'enquiries/:id', element: <Wrap Component={EnquiriesAdminPage} /> },
       { path: 'settings', element: <Wrap Component={SettingsAdminPage} /> },
       { path: 'headers', element: <Navigate to="/admin/sections" replace /> },
+      { path: 'review', element: <Wrap Component={ReviewAdminPage} /> },
+      { path: 'translation-status', element: <Wrap Component={TranslationStatusAdminPage} /> },
+      { path: 'form-routing', element: <Wrap Component={FormRoutingAdminPage} /> },
       { path: 'users', element: <Wrap Component={UsersAdminPage} /> },
       { path: 'account', element: <Wrap Component={AccountAdminPage} /> },
       { path: 'backup', element: <Wrap Component={BackupAdminPage} /> },

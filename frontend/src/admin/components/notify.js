@@ -21,10 +21,14 @@ const adminSwal = Swal.mixin({
 })
 
 export function notifyFlash(type, message, { duration } = {}) {
-  const text = String(message || '').trim()
+  let text = String(message || '').trim()
   if (!text) return Promise.resolve()
 
   const isError = type === 'error'
+  if (!isError && Date.now() - (window.cmsReviewPending || 0) < 8000) {
+    window.cmsReviewPending = 0
+    text = 'Sent for review. It goes live after a publisher approves it.'
+  }
   return adminSwal.fire({
     icon: isError ? 'error' : 'success',
     title: isError ? 'Could not complete' : 'Success',

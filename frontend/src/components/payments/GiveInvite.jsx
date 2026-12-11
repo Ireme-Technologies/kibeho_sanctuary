@@ -15,7 +15,7 @@ function InviteCard({ leadHtml, leadText, pillars, priceLabel, ctaLabel, ctaHref
       ) : (
         <p className={styles.lead}>{leadText}</p>
       )}
-      <ul className={styles.pillars}>
+      {pillars.length ? <ul className={styles.pillars}>
         {pillars.map((label, index) => {
           const Icon = PILLAR_ICONS[index] || Heart
           return (
@@ -25,7 +25,7 @@ function InviteCard({ leadHtml, leadText, pillars, priceLabel, ctaLabel, ctaHref
             </li>
           )
         })}
-      </ul>
+      </ul> : null}
       <div className={styles.inviteActions}>
         {priceLabel ? <span className={styles.price}>{priceLabel}</span> : null}
         {ctaHref.startsWith('#') ? (
@@ -64,18 +64,20 @@ export function ActionInvite({ kind, priceLabel, introHtml }) {
       : kind === 'mass'
         ? t('offer.haveMass')
         : kind === 'prayer'
-          ? 'Submit a prayer intention'
+          ? t('private.prayer')
           : kind === 'testimony'
-            ? 'Share your testimony'
+            ? t('private.testimony')
             : t('offer.beginPartnership')
+  const isPrivate = kind === 'prayer' || kind === 'testimony'
   const leadKey = `invite.${kind}.lead`
-  const leadText = t(leadKey) !== leadKey ? t(leadKey) : t('invite.candle.lead')
-  const pillars = [1, 2, 3].map((n) => {
+  const privateLead = t(kind === 'prayer' ? 'invite.prayerText' : 'invite.testimonyText')
+  const leadText = isPrivate ? privateLead : t(leadKey) !== leadKey ? t(leadKey) : t('invite.candle.lead')
+  const pillars = isPrivate ? [] : [1, 2, 3].map((n) => {
     const key = `invite.${kind}.p${n}`
     return t(key) !== key ? t(key) : t(`invite.candle.p${n}`)
   })
   const ctaHref =
-    kind === 'prayer' || kind === 'testimony'
+    isPrivate
       ? '#pledge'
       : getInvolvedHref(serviceKeyForActionKind(kind))
 

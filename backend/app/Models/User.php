@@ -19,7 +19,14 @@ class User extends Authenticatable implements CanResetPasswordContract
         'email',
         'password',
         'role',
+        'locales',
+        'approver_until',
     ];
+
+    /** Set while an administrator works as this person (see ActAsUser). */
+    public ?User $actingAdmin = null;
+
+    public const ROLES = ['super_admin', 'publisher', 'editor', 'translator', 'media_manager', 'pilgrim_office'];
 
     protected $hidden = [
         'password',
@@ -29,16 +36,64 @@ class User extends Authenticatable implements CanResetPasswordContract
     protected $appends = [
         'is_master_admin',
         'can_manage_users',
+        'can_publish',
+        'acting_admin_name',
     ];
 
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'locales' => 'array',
+        'approver_until' => 'datetime',
     ];
 
     public function isSuperAdmin(): bool
     {
-        return in_array($this->role, ['super_admin', 'editor'], true) || $this->isMasterAdmin();
+        return $this->role === 'super_admin';
+    }
+
+    public function isStaff(): bool
+    {
+        return in_array($this->role, self::ROLES, true);
+    }
+
+    public function canPublish(): bool
+    {
+        return in_array($this->role, ['super_admin', 'publisher'], true) || $this->isDeputyApprover();
+    }
+
+    /** Named by a publisher to approve in their absence, until a set date. */
+    public function isDeputyApprover(): bool
+    {
+        return $this->isStaff() && $this->approver_until && $this->approver_until->isFuture();
+    }
+
+    /** The role used for admin access: a deputy works as a publisher while the delegation lasts. */
+    public function accessRole(): string
+    {
+        return $this->isDeputyApprover() ? 'publisher' : (string) $this->role;
+    }
+
+    /** The name kept in history: includes the administrator when one acted for this person. */
+    public function actorName(): string
+    {
+        return $this->actingAdmin ? $this->name.' (by '.$this->actingAdmin->name.')' : $this->name;
+    }
+
+    public function getActingAdminNameAttribute(): ?string
+    {
+        return $this->actingAdmin?->name;
+    }
+
+    /** Media managers publish videos themselves; everything else needs a publisher. */
+    public function publishesDirectly(string $type): bool
+    {
+        return $this->canPublish() || ($type === 'videos' && $this->role === 'media_manager');
+    }
+
+    public function getCanPublishAttribute(): bool
+    {
+        return $this->canPublish();
     }
 
     public function isClient(): bool
@@ -50,23 +105,17 @@ class User extends Authenticatable implements CanResetPasswordContract
     {
         $master = strtolower(trim((string) config('admin.master_email', 'admin@iremetech.com')));
 
-        return strtolower(trim((string) $this->email)) === $master;
+        return $this->role === 'super_admin'
+            && strtolower(trim((string) $this->email)) === $master;
     }
 
     /**
-     * Users with an @iremetech.com email can manage the Users screen.
+     * Only super admins manage accounts. Never decide this from the email
+     * address: addresses are not verified at sign-up.
      */
     public function canManageUsers(): bool
     {
-        $domain = strtolower(trim((string) config('admin.users_access_domain', 'iremetech.com')));
-        if ($domain === '') {
-            return false;
-        }
-
-        $email = strtolower(trim((string) $this->email));
-        $suffix = '@'.$domain;
-
-        return str_ends_with($email, $suffix);
+        return $this->role === 'super_admin';
     }
 
     public function getIsMasterAdminAttribute(): bool

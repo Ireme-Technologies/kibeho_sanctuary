@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        //
+        $schedule->command('site:backup --keep=7')->dailyAt('02:30');
+        $schedule->command('site:sitemap')->dailyAt('03:00');
     }
 
     /**

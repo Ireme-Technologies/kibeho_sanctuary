@@ -150,6 +150,13 @@ class MediaController extends Controller
 
         Storage::disk('public')->put($path, $processed['contents']);
 
+        // Keep the full-quality photograph, privately, for the archive.
+        $originalPath = null;
+        if ($processed['optimized']) {
+            $originalPath = 'originals/'.$path;
+            Storage::disk('local')->putFileAs(dirname($originalPath), $file, basename($originalPath));
+        }
+
         // Relative URL so Vite (/storage proxy) and production (same origin) both work.
         $publicUrl = '/storage/'.ltrim($path, '/');
 
@@ -162,6 +169,7 @@ class MediaController extends Controller
             'size' => $processed['size'],
             'width' => $processed['width'] ?: null,
             'height' => $processed['height'] ?: null,
+            'original_path' => $originalPath,
             'folder' => $folder,
             'alt' => $request->input('alt'),
             'translations' => $request->input('translations'),
@@ -182,7 +190,19 @@ class MediaController extends Controller
             'translations' => ['nullable', 'array'],
             'show_in_gallery' => ['sometimes', 'boolean'],
             'gallery_sort' => ['sometimes', 'integer', 'min:0'],
+            'caption' => ['nullable', 'string', 'max:2000'],
+            'photographer' => ['nullable', 'string', 'max:255'],
+            'copyright' => ['nullable', 'string', 'max:255'],
+            'usage_rights' => ['nullable', 'in:unknown,owned,licensed,restricted'],
+            'taken_on' => ['nullable', 'date'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['string', 'max:60'],
         ]);
+
+        if (($data['usage_rights'] ?? $media->usage_rights) === 'restricted') {
+            $data['show_in_gallery'] = false;
+        }
 
         $media->update($data);
 
@@ -214,8 +234,9 @@ class MediaController extends Controller
     {
         $base = [
             'alt' => $media->alt,
+            'caption' => $media->caption,
         ];
-        $resolved = Locale::resolve($base, $media->translations, ['alt'], $locale);
+        $resolved = Locale::resolve($base, $media->translations, ['alt', 'caption'], $locale);
 
         return [
             'id' => $media->id,
@@ -229,6 +250,14 @@ class MediaController extends Controller
             'height' => $media->height,
             'folder' => $media->folder,
             'alt' => $resolved['alt'] ?? $media->alt,
+            'caption' => $resolved['caption'] ?? $media->caption,
+            'photographer' => $media->photographer,
+            'copyright' => $media->copyright,
+            'usage_rights' => $media->usage_rights ?: 'unknown',
+            'taken_on' => $media->taken_on?->toDateString(),
+            'location' => $media->location,
+            'tags' => $media->tags ?? [],
+            'has_original' => (bool) $media->original_path,
             'translations' => $media->translations ?? [],
             'show_in_gallery' => (bool) $media->show_in_gallery,
             'gallery_sort' => $media->gallery_sort,

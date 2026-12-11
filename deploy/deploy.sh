@@ -46,6 +46,7 @@ if [[ -d "$BACKEND_DIR/public/images" ]]; then
   fi
 fi
 php artisan site:prune-removed-assets || true
+php artisan site:sitemap || true
 
 if [[ ! -f "$BACKEND_DIR/public/index.html" ]]; then
   echo "ERROR: backend/public/index.html is missing."

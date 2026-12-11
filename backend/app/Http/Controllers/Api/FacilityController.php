@@ -16,7 +16,7 @@ class FacilityController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Facility::query();
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -46,7 +46,7 @@ class FacilityController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Facility::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

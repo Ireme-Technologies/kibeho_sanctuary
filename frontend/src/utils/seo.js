@@ -69,3 +69,17 @@ export function applyPageSeo({ title, description, image, path } = {}) {
 
   return { title: pageTitle, description: desc }
 }
+
+/** Tell search engines which address holds each language of this page. */
+export function applyLanguageAlternates(alternates, fallback) {
+  document.head.querySelectorAll('link[hreflang]').forEach((node) => node.remove())
+  const add = (lang, path) => {
+    const node = document.createElement('link')
+    node.rel = 'alternate'
+    node.hreflang = lang
+    node.href = absoluteUrl(path)
+    document.head.appendChild(node)
+  }
+  alternates.forEach(({ lang, path }) => add(lang, path))
+  if (fallback) add('x-default', fallback)
+}

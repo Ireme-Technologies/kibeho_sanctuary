@@ -16,7 +16,7 @@ class TestimonialController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Testimonial::query()->orderBy('sort_order')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -38,7 +38,7 @@ class TestimonialController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Testimonial::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

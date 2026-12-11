@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { Mail, MessageCircle } from 'lucide-react'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
+import FormPrivacy from '@components/FormPrivacy'
 import { submitEnquiry } from '@api/cms'
 import { giftAmounts } from '@utils/payments'
-import PrivateEnquiryForm from './PrivateEnquiryForm'
 import PaymentOptions, { paymentLabel } from './payments/PaymentOptions'
 import ServicePicker from './payments/ServicePicker'
 import SharePageBar from './payments/SharePageBar'
@@ -15,8 +15,6 @@ import styles from './payments/payments.module.css'
 const KINDS = {
   candle: { titleKey: 'offer.lightCandle', enquiryType: 'candle', subject: 'Light a candle' },
   mass: { titleKey: 'offer.haveMass', enquiryType: 'mass', subject: 'Have a Mass said' },
-  prayer: { titleKey: 'offer.prayerIntention', enquiryType: 'prayer', subject: 'Prayer intention' },
-  testimony: { titleKey: 'offer.shareTestimony', enquiryType: 'testimony', subject: 'Share your testimony' },
   donation: { titleKey: 'offer.giveMission', enquiryType: 'donation', subject: 'Donation to the Shrine' },
   project: { titleKey: 'offer.supportProject', enquiryType: 'project', subject: 'Project gift' },
   partnership: { titleKey: 'offer.partnership', enquiryType: 'partnership', subject: 'Partnership enquiry' },
@@ -72,21 +70,6 @@ export default function OfferingForm({
     subject: selectedWay?.title || metaFromService.subject || KINDS[kind]?.subject,
   }
   const formTitle = projectTitle || (meta.subject && !meta.titleKey ? meta.subject : t(meta.titleKey) || meta.subject)
-
-  if (kind === 'prayer' || kind === 'testimony') {
-    return (
-      <PrivateEnquiryForm
-        kind={kind}
-        title={formTitle}
-        messageLabel={kind === 'testimony' ? 'Your testimony' : 'Your prayer intention'}
-        messagePlaceholder={
-          kind === 'testimony'
-            ? 'Share how Our Lady of Kibeho has touched your life…'
-            : 'Names and intentions to remember in prayer…'
-        }
-      />
-    )
-  }
 
   const amounts = giftAmounts(offerings)
   const isCandle = kind === 'candle'
@@ -189,11 +172,11 @@ export default function OfferingForm({
       }
       setStatus('success')
       setMessage(
-        payNow
+        (result.reference ? `${result.reference} · ` : '') + (payNow
           ? t('offer.savedPay')
           : channel === 'whatsapp'
             ? t('offer.thanksWhatsapp')
-            : t('offer.thanksEmail')
+            : t('offer.thanksEmail'))
       )
       setValues((prev) => ({
         ...emptyValues(kind),
@@ -424,6 +407,7 @@ export default function OfferingForm({
         </button>
         {status === 'success' ? <p className={styles.success}>{message}</p> : null}
         {status === 'error' ? <p className={styles.error}>{message}</p> : null}
+        <FormPrivacy />
       </form>
     </div>
   )

@@ -6,7 +6,17 @@ import FlashMessage from './components/FlashMessage'
 import { confirmDelete } from './components/confirmDelete'
 import styles from './admin.module.css'
 
-const empty = { name: '', email: '', password: '', role: 'super_admin' }
+const empty = { name: '', email: '', password: '', role: 'editor', locales: [] }
+
+const ROLES = [
+  ['super_admin', 'Administrator: everything, including settings and users'],
+  ['publisher', 'Publisher: approves and publishes content'],
+  ['editor', 'Editor: writes content for approval'],
+  ['translator', 'Translator: translates chosen languages for approval'],
+  ['media_manager', 'Media manager: photos and videos'],
+  ['pilgrim_office', 'Pilgrim office: enquiries and reservations'],
+]
+const LANGUAGES = [['rw', 'Kinyarwanda'], ['fr', 'French'], ['de', 'German'], ['en', 'English']]
 
 export default function UsersAdminPage() {
   const { user } = useAuth()
@@ -30,7 +40,7 @@ export default function UsersAdminPage() {
     return (
       <div className={styles.card}>
         <h1>Users</h1>
-        <p className={styles.error}>Only @iremetech.com accounts can manage users.</p>
+        <p className={styles.error}>Only super admins can manage users.</p>
       </div>
     )
   }
@@ -38,7 +48,7 @@ export default function UsersAdminPage() {
   const openCreate = () => { setEditingId(null); setForm(empty); setError(''); setOpen(true) }
   const openEdit = (item) => {
     setEditingId(item.id)
-    setForm({ name: item.name || '', email: item.email || '', password: '', role: item.role || 'super_admin' })
+    setForm({ name: item.name || '', email: item.email || '', password: '', role: item.role || 'editor', locales: item.locales || [] })
     setError('')
     setOpen(true)
   }
@@ -48,11 +58,11 @@ export default function UsersAdminPage() {
     setError('')
     try {
       if (editingId) {
-        const body = { name: form.name, email: form.email, role: form.role }
+        const body = { name: form.name, email: form.email, role: form.role, locales: form.role === 'translator' ? form.locales : null }
         if (form.password) body.password = form.password
         await updateUser(editingId, body)
       } else {
-        await createUser(form)
+        await createUser({ ...form, locales: form.role === 'translator' ? form.locales : null })
       }
       setOpen(false)
       await load()
@@ -100,9 +110,8 @@ export default function UsersAdminPage() {
                 <td>
                   {item.email}
                   {item.is_master_admin ? ' (master)' : ''}
-                  {item.can_manage_users ? ' · ireme' : ''}
                 </td>
-                <td>{item.role}</td>
+                <td>{(ROLES.find(([key]) => key === item.role)?.[1] || item.role).split(':')[0]}{item.role === 'translator' && item.locales?.length ? ` (${item.locales.join(', ')})` : ''}</td>
                 <td className={styles.actions}>
                   <button type="button" className={`${styles.btn} ${styles.btnSecondary}`} onClick={() => openEdit(item)}>Edit</button>
                   {item.id !== user?.id && (
@@ -132,10 +141,20 @@ export default function UsersAdminPage() {
           <div className={styles.field}>
             <label>Role</label>
             <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              <option value="super_admin">Super admin</option>
-              <option value="editor">Editor</option>
+              {ROLES.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
             </select>
           </div>
+          {form.role === 'translator' ? (
+            <fieldset className={styles.field}>
+              <legend>Languages this person may translate</legend>
+              {LANGUAGES.map(([code, label]) => (
+                <label key={code}>
+                  <input type="checkbox" checked={form.locales.includes(code)}
+                    onChange={(e) => setForm({ ...form, locales: e.target.checked ? [...form.locales, code] : form.locales.filter((c) => c !== code) })} /> {label}
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
           {error && <p className={styles.error}>{error}</p>}
           <div className={styles.actions}>
             <button className={styles.btn} type="submit">Save</button>

@@ -1,0 +1,1 @@
+import{r as t,aJ as i,a3 as d}from"./index-CJfLXanA.js";function m(a,s){const[n,c]=t.useState([]),[o,u]=t.useState(""),[l,f]=t.useState(!1);return t.useEffect(()=>{let e=!1;return f(!1),u(""),i({type:a,locale:s}).then(r=>{e||c(Array.isArray(r)?r:[])}).catch(r=>{e||(c([]),u(d(r)))}).finally(()=>{e||f(!0)}),()=>{e=!0}},[a,s]),{items:n,error:o,loaded:l}}export{m as u};

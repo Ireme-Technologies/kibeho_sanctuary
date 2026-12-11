@@ -53,8 +53,7 @@ export default function ProposedSolutionPage() {
               Companion document:{' '}
               <a href="/docs/sitemap-and-admin-guide">Sitemap &amp; administrator user guide</a> (how staff
               operate the site day to day, plus future upgrade recommendations). Demo admin login:{' '}
-              <a href="/admin/login">/admin/login</a> — <code>admin@kibeho.org</code> /{' '}
-              <code>KibehoAdmin@202!</code>.
+              <a href="/admin/login">/admin/login</a> (accounts are issued by the project administrator).
             </p>
           </section>
 

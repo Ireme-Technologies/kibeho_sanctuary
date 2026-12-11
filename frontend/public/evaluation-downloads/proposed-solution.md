@@ -11,8 +11,7 @@ Admin: https://demo.iremetech.com/admin/login
 ## Demo access & content note
 
 - **Login URL:** `/admin/login` (e.g. https://demo.iremetech.com/admin/login)
-- **Email:** `admin@kibeho.org`
-- **Password:** `KibehoAdmin@202!`
+- **Account:** ask the project administrator for a personal account
 
 Sample text and images on the demo will be updated as official content and photographs become available from the Diocese / Shrine.
 

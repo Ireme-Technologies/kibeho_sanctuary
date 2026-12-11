@@ -12,7 +12,7 @@ import { normalizeGiveNavPath } from '@data/navigation'
 import { mergePageContent } from '@data/pages/mergePageContent'
 import { parseYoutubeId, youtubeEmbedUrl, youtubeThumbUrl, youtubeWatchUrl } from '@utils/youtube'
 import ContentLocaleNotice, { hasLocaleTranslation } from '@components/ContentLocaleNotice'
-import OfferingForm from '@components/OfferingForm'
+import PrivateEnquiryForm from '@components/PrivateEnquiryForm'
 import GroupRegistrationForm from '@components/GroupRegistrationForm'
 import GiveInvite, { ActionInvite, InvolveMore, isStaleInviteCopy, isStalePaymentCopy } from '@components/payments/GiveInvite'
 import { getInvolvedHref, serviceKeyForActionKind } from '@utils/giveServices'
@@ -437,10 +437,10 @@ export default function CmsPage() {
 
   const heroImage = resolveHeaderImage(data.heroImage)
   const actionPage = {
-    'spirituality.prayer-intentions': { kind: 'prayer', heroCta: 'Submit a prayer intention', involve: 'prayer' },
+    'spirituality.prayer-intentions': { kind: 'prayer', heroCta: t('private.prayer'), involve: 'prayer' },
     'spirituality.mass-request': { kind: 'mass', heroCta: t('offer.haveMass'), involve: 'mass' },
     'spirituality.light-a-candle': { kind: 'candle', heroCta: t('offer.lightCandle'), involve: 'candle' },
-    'spirituality.share-testimony': { kind: 'testimony', heroCta: 'Share your testimony', involve: 'testimony' },
+    'spirituality.share-testimony': { kind: 'testimony', heroCta: t('private.testimony'), involve: 'testimony' },
     'support.donations': { kind: 'donation', heroCta: t('offer.giveNow'), involve: 'donation' },
   }[key]
   const isAction = Boolean(actionPage)
@@ -680,8 +680,7 @@ export default function CmsPage() {
         ) : null}
 
 
-        {actionPage?.kind === 'prayer' ? <OfferingForm kind="prayer" /> : null}
-        {actionPage?.kind === 'testimony' ? <OfferingForm kind="testimony" /> : null}
+        {['prayer', 'testimony'].includes(actionPage?.kind) ? <PrivateEnquiryForm kind={actionPage.kind} /> : null}
         {actionPage ? <InvolveMore variant={actionPage.involve} /> : null}
         {isFeasts ? (
           <InvolveMore

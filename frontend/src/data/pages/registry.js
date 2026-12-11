@@ -61,6 +61,7 @@ export const pageRegistry = {
   '/support/partners': 'support.partners',
 
   /* Shared */
+  '/privacy': 'privacy.index',
   '/hotels': 'hotels.index',
   '/faq': 'faq.index',
 

@@ -18,6 +18,25 @@ const page = (partial) => ({
 })
 
 export const pageFallbacks = {
+  'privacy.index': page({
+      title: "Privacy",
+      subtitle: "How the Shrine looks after your information",
+      intro: "<p>This notice explains what this website collects and why.</p>",
+      blocks: [
+        { type: "heading", text: "What you send us" },
+        { type: "paragraph", text: "<p>When you send a request, we keep your name, contact details and message so that the Shrine can answer you. Only Shrine staff responsible for requests, and the website's technical administrators, can see them. Some requests, such as prayer intentions, may say something about your faith or health. We treat all requests as confidential.</p>" },
+        { type: "heading", text: "Testimonies" },
+        { type: "paragraph", text: "<p>We publish a testimony only if you gave permission when sending it. You can withdraw that permission at any time.</p>" },
+        { type: "heading", text: "Payments" },
+        { type: "paragraph", text: "<p>This website does not collect card numbers. Bank and mobile money payments are made directly through your bank or provider.</p>" },
+        { type: "heading", text: "Cookies and other services" },
+        { type: "paragraph", text: "<p>We use only the cookies needed for the website to work, and your browser remembers your language. We do not use advertising cookies. Fonts, maps and videos are provided by Google and YouTube, which receive your internet address when they load. If you choose WhatsApp, its own terms apply.</p>" },
+        { type: "heading", text: "Your choices" },
+        { type: "paragraph", text: "<p>To see, correct or delete the information you sent us, please use our contact page.</p>" },
+      ],
+      cta: { primary: { label: "Contact us", path: "/contact" } },
+    }),
+
   'our-lady.index': page({
       title: "Our Lady of Kibeho",
       subtitle: "Nyina wa Jambo — Mother of the Word",
@@ -934,12 +953,12 @@ export const pageFallbacks = {
 
   'spirituality.share-testimony': page({
       title: "Share Your Testimony",
-      subtitle: "For the Shrine archives — not for public display",
-      intro: "<p>Share how Kibeho has touched your life. Your testimony is received for the Shrine's pastoral records and is <strong>not published</strong> on this website.</p>",
+      subtitle: "Private unless you allow the Shrine to publish it",
+      intro: "<p>Share how Kibeho has touched your life. The Shrine keeps your testimony private unless you agree to publication below.</p>",
       blocks: [
         {
           type: "note",
-          text: "<p>This form is for the Shrine team only. Testimonies are kept privately for pastoral use and archival purposes.</p>",
+          text: "<p>The Shrine team reads every testimony before anything is published.</p>",
         },
       ],
       cta: {

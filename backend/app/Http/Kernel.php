@@ -46,6 +46,8 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\ThrottleRequests::class.':api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\ActAsUser::class,
+            \App\Http\Middleware\PreviewOwnChanges::class,
         ],
     ];
 
@@ -67,6 +69,8 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'super_admin' => \App\Http\Middleware\EnsureSuperAdmin::class,
+        'workflow' => \App\Http\Middleware\EditorialWorkflow::class,
+        'spam' => \App\Http\Middleware\SpamGuard::class,
         'client' => \App\Http\Middleware\EnsureClient::class,
     ];
 }

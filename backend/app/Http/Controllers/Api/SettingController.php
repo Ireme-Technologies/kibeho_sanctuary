@@ -8,9 +8,12 @@ use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
+    /** Internal settings that visitors must not be able to read. */
+    private const PRIVATE = ['enquiry_routing'];
+
     public function index()
     {
-        $settings = Setting::query()->pluck('value', 'key');
+        $settings = Setting::query()->whereNotIn('key', self::PRIVATE)->pluck('value', 'key');
 
         return response()->json($settings);
     }
@@ -33,7 +36,7 @@ class SettingController extends Controller
 
     public function show(string $key)
     {
-        $setting = Setting::query()->where('key', $key)->firstOrFail();
+        $setting = Setting::query()->whereNotIn('key', self::PRIVATE)->where('key', $key)->firstOrFail();
 
         return response()->json([
             'key' => $setting->key,

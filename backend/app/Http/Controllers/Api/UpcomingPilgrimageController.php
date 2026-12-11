@@ -18,7 +18,7 @@ class UpcomingPilgrimageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = UpcomingPilgrimage::query()->orderBy('sort_order')->orderBy('starts_on')->orderBy('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -36,7 +36,7 @@ class UpcomingPilgrimageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = UpcomingPilgrimage::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

@@ -42,3 +42,8 @@ backend/.phpunit.result.cache
 backend/Homestead.json
 backend/Homestead.yaml
 backend/auth.json
+
+# Generated per domain by `php artisan site:sitemap`
+backend/public/sitemap.xml
+backend/public/robots.txt
+backend/storage/app/originals/

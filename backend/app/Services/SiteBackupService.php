@@ -22,6 +22,7 @@ class SiteBackupService
         'media',
         'pilgrimage_services',
         'facilities',
+        'accommodation_reservations',
         'news_posts',
         'activities',
         'upcoming_pilgrimages',
@@ -42,6 +43,8 @@ class SiteBackupService
         'pilgrim_enquiries',
         'pilgrim_enquiry_messages',
         'pilgrim_enquiry_documents',
+        'content_changes',
+        'translation_states',
     ];
 
     public function status(): array
@@ -104,6 +107,7 @@ class SiteBackupService
         $zip->addFile($dbTmp, 'database.json');
 
         $storageCount = $this->addDirectoryToZip($zip, storage_path('app/public'), 'files/storage/');
+        $this->addDirectoryToZip($zip, storage_path('app/originals'), 'files/originals/');
         $imagesCount = $this->addDirectoryToZip($zip, public_path('images'), 'files/public-images/');
 
         $manifest = json_encode([
@@ -217,6 +221,7 @@ class SiteBackupService
         });
 
         $storageFiles = $this->restoreZipDirectory($zip, 'files/storage/', storage_path('app/public'));
+        $this->restoreZipDirectory($zip, 'files/originals/', storage_path('app/originals'));
         $publicImages = $this->restoreZipDirectory($zip, 'files/public-images/', public_path('images'));
 
         $frontendImages = base_path('../frontend/public/images');

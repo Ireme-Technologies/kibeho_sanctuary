@@ -60,7 +60,8 @@ export async function submitContact(payload) {
 }
 
 export async function submitEnquiry(payload) {
-  return api('/api/pilgrim-enquiries', { method: 'POST', body: payload })
+  const trap = [...document.querySelectorAll('[data-trap]')].map((el) => el.value).find(Boolean)
+  return api('/api/pilgrim-enquiries', { method: 'POST', body: { ...payload, ...(trap ? { fax_number: trap } : {}) } })
 }
 
 export async function fetchEnquiryStats() {
@@ -133,18 +134,6 @@ export async function uploadClientEnquiryDocument(id, file, note = '') {
 export async function login(email, password) {
   await ensureCsrf()
   return api('/api/login', { method: 'POST', body: { email, password } })
-}
-
-export async function fetchAdminRegistrationStatus() {
-  return api('/api/admin/registration-status')
-}
-
-export async function registerAdmin({ name, email, password, password_confirmation }) {
-  await ensureCsrf()
-  return api('/api/admin/register', {
-    method: 'POST',
-    body: { name, email, password, password_confirmation },
-  })
 }
 
 export async function logout() {

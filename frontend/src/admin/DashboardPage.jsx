@@ -33,8 +33,8 @@ export default function DashboardPage() {
 
   const load = async () => {
     const [nextStats, list, report] = await Promise.all([
-      fetchEnquiryStats(),
-      fetchEnquiries(),
+      fetchEnquiryStats().catch((err) => { if (err.status === 403) return {}; throw err }),
+      fetchEnquiries().catch((err) => { if (err.status === 403) return []; throw err }),
       fetchCmsAudit().catch(() => null),
     ])
     setStats(nextStats || {})

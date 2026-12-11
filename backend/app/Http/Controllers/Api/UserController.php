@@ -24,14 +24,17 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
-            'role' => ['nullable', 'string', Rule::in(['super_admin', 'editor'])],
+            'role' => ['nullable', 'string', Rule::in(User::ROLES)],
+            'locales' => ['nullable', 'array', 'required_if:role,translator'],
+            'locales.*' => ['string', 'max:12'],
         ]);
 
         $user = User::create([
             'name' => $data['name'],
             'email' => strtolower(trim($data['email'])),
             'password' => $data['password'],
-            'role' => $data['role'] ?? 'super_admin',
+            'role' => $data['role'] ?? 'editor',
+            'locales' => $data['locales'] ?? null,
         ]);
 
         return response()->json($user, 201);
@@ -45,8 +48,14 @@ class UserController extends Controller
             'name' => ['sometimes', 'string', 'max:255'],
             'email' => ['sometimes', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8'],
-            'role' => ['nullable', 'string', Rule::in(['super_admin', 'editor'])],
+            'role' => ['nullable', 'string', Rule::in(User::ROLES)],
+            'locales' => ['nullable', 'array', 'required_if:role,translator'],
+            'locales.*' => ['string', 'max:12'],
         ]);
+
+        if ($user->id === $request->user()->id && isset($data['role']) && $data['role'] !== $user->role) {
+            return response()->json(['message' => 'Cannot change your own role.'], 422);
+        }
 
         if (empty($data['password'])) {
             unset($data['password']);
@@ -77,7 +86,7 @@ class UserController extends Controller
     private function ensureCanManageUsers(Request $request): void
     {
         if (! $request->user()?->canManageUsers()) {
-            abort(403, 'Only @iremetech.com accounts can manage users.');
+            abort(403, 'Only super admins can manage users.');
         }
     }
 }

@@ -35,6 +35,7 @@ class PilgrimEnquiryController extends Controller
             'mass_dates' => ['nullable', 'array'],
             'mass_dates.*' => ['string', 'max:100'],
             'channel' => ['required', Rule::in(['email', 'whatsapp'])],
+            'publish_consent' => ['nullable', 'boolean'],
         ]);
 
         $registration = ($data['enquiry_type'] ?? '') === 'pilgrimage' || ! empty($data['upcoming_pilgrimage_id']);
@@ -65,6 +66,7 @@ class PilgrimEnquiryController extends Controller
             'mass_dates' => $data['mass_dates'] ?? null,
             'channel' => $data['channel'],
             'status' => 'new',
+            'publish_consent' => (bool) ($data['publish_consent'] ?? false),
             'user_id' => $userId,
             'is_read' => false,
         ]);
@@ -84,7 +86,8 @@ class PilgrimEnquiryController extends Controller
         if ($data['channel'] === 'email' && ! empty($data['email'])) {
             try {
                 Mail::to($data['email'])->send(new EnquiryReceivedThankYou($enquiry));
-            } catch (\Throwable) {
+            } catch (\Throwable $e) {
+                report($e);
                 // Persist enquiry even if mail fails; admin can still follow up.
             }
         }
@@ -96,6 +99,7 @@ class PilgrimEnquiryController extends Controller
                 ? 'Enquiry saved. Continue in WhatsApp to send your message.'
                 : 'Thanks for reaching out! We sent a confirmation email and will get back to you soon.',
             'id' => $enquiry->id,
+            'reference' => $enquiry->reference,
             'whatsapp_url' => $whatsappUrl,
         ], 201);
     }
@@ -223,7 +227,7 @@ class PilgrimEnquiryController extends Controller
         ]);
 
         $user = $request->user();
-        $isAdmin = $user && $user->isSuperAdmin();
+        $isAdmin = $user && $user->isStaff();
         $uploadedBy = $isAdmin ? 'admin' : 'client';
 
         if (! $isAdmin) {
@@ -404,14 +408,16 @@ class PilgrimEnquiryController extends Controller
         if (is_string($company)) {
             $company = json_decode($company, true) ?: [];
         }
-        $notify = $company['notifyEmail'] ?? $company['email'] ?? null;
+        $routing = Setting::query()->where('key', 'enquiry_routing')->first()?->value ?: [];
+        $notify = $routing[$enquiry->enquiry_type] ?? $company['notifyEmail'] ?? $company['email'] ?? null;
         if (! $notify) {
             return;
         }
 
         try {
             Mail::to($notify)->send(new EnquiryAdminAlert($enquiry));
-        } catch (\Throwable) {
+        } catch (\Throwable $e) {
+            report($e);
         }
     }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, MessageCircle } from 'lucide-react'
 import { useLocale } from '@context/LocaleContext'
+import FormPrivacy from '@components/FormPrivacy'
 import { submitEnquiry } from '@api/cms'
 import styles from './payments/payments.module.css'
 
@@ -237,6 +238,7 @@ export default function GroupRegistrationForm() {
         </button>
         {status === 'success' ? <p className={styles.success}>{feedback}</p> : null}
         {status === 'error' ? <p className={styles.error}>{feedback}</p> : null}
+        <FormPrivacy />
       </form>
     </div>
   )

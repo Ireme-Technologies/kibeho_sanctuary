@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
+import FormPrivacy from '@components/FormPrivacy'
 import { fetchTestimonials, submitEnquiry } from '@api/cms'
 import { formatEventWhen, formatRecurrence } from '@utils/eventTime'
 import { toBcp47 } from '@utils/localeDate'
@@ -430,7 +431,8 @@ export default function PilgrimageDetailPage() {
                   ? 'Register on WhatsApp'
                   : 'Register by email'}
             </button>
-          </form>
+            <FormPrivacy />
+      </form>
 
           {!charged ? (
             <div className={styles.contribute}>

@@ -10,6 +10,8 @@ use App\Http\Controllers\Api\UpcomingPilgrimageController;
 use App\Http\Controllers\Api\ClientAuthController;
 use App\Http\Controllers\Api\CommunityController;
 use App\Http\Controllers\Api\ContactMessageController;
+use App\Http\Controllers\Api\ContentChangeController;
+use App\Http\Controllers\Api\SystemController;
 use App\Http\Controllers\Api\FacilityController;
 use App\Http\Controllers\Api\MassScheduleController;
 use App\Http\Controllers\Api\MaryMessageController;
@@ -31,11 +33,10 @@ use App\Http\Controllers\Api\VideoController;
 use App\Http\Controllers\Api\VisionaryController;
 use App\Http\Controllers\Api\I18nController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\DeputyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/admin/registration-status', [AuthController::class, 'registrationStatus']);
-Route::post('/admin/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 Route::get('/user', [AuthController::class, 'user'])->middleware('auth:sanctum');
 
@@ -94,9 +95,9 @@ Route::get('/gallery', [MediaController::class, 'gallery']);
 Route::get('/videos', [VideoController::class, 'index']);
 Route::get('/videos/{slug}', [VideoController::class, 'show']);
 
-Route::post('/contact', [ContactMessageController::class, 'store']);
-Route::post('/accommodation-reservations', [AccommodationReservationController::class, 'store']);
-Route::post('/pilgrim-enquiries', [PilgrimEnquiryController::class, 'store']);
+Route::post('/contact', [ContactMessageController::class, 'store'])->middleware(['spam', 'throttle:10,1']);
+Route::post('/accommodation-reservations', [AccommodationReservationController::class, 'store'])->middleware(['spam', 'throttle:10,1']);
+Route::post('/pilgrim-enquiries', [PilgrimEnquiryController::class, 'store'])->middleware(['spam', 'throttle:10,1']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/password/change', [PasswordController::class, 'change']);
@@ -110,7 +111,26 @@ Route::middleware(['auth:sanctum', 'client'])->prefix('client')->group(function 
     Route::post('/pilgrim-enquiries/{pilgrimEnquiry}/documents', [PilgrimEnquiryController::class, 'uploadDocument']);
 });
 
-Route::middleware(['auth:sanctum', 'super_admin'])->group(function () {
+Route::get('/health', [SystemController::class, 'health']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/deputies', [DeputyController::class, 'index']);
+    Route::post('/deputies', [DeputyController::class, 'store']);
+    Route::delete('/deputies/{user}', [DeputyController::class, 'destroy']);
+});
+
+Route::middleware(['auth:sanctum', 'super_admin', 'workflow'])->group(function () {
+    Route::get('/content-changes', [ContentChangeController::class, 'index']);
+    Route::get('/content-changes/count', [ContentChangeController::class, 'count']);
+    Route::post('/content-changes/{contentChange}/approve', [ContentChangeController::class, 'approve']);
+    Route::post('/content-changes/{contentChange}/return', [ContentChangeController::class, 'sendBack']);
+    Route::post('/content-changes/{contentChange}/withdraw', [ContentChangeController::class, 'withdraw']);
+    Route::post('/content-changes/{contentChange}/restore', [ContentChangeController::class, 'restore']);
+    Route::get('/translation-status', [ContentChangeController::class, 'translations']);
+    Route::post('/translation-status/confirm', [ContentChangeController::class, 'confirmTranslation']);
+    Route::get('/form-routing', [SystemController::class, 'routing']);
+    Route::put('/form-routing', [SystemController::class, 'updateRouting']);
+
     Route::put('/settings', [SettingController::class, 'update']);
     Route::put('/i18n', [I18nController::class, 'update']);
 

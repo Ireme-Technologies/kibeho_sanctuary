@@ -22,6 +22,7 @@ class Media extends Model
         'translations',
         'show_in_gallery',
         'gallery_sort',
+        'caption', 'photographer', 'copyright', 'usage_rights', 'taken_on', 'location', 'tags', 'original_path',
     ];
 
     protected $casts = [
@@ -31,5 +32,7 @@ class Media extends Model
         'height' => 'integer',
         'gallery_sort' => 'integer',
         'translations' => 'array',
+        'tags' => 'array',
+        'taken_on' => 'date',
     ];
 }

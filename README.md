@@ -20,12 +20,9 @@ php artisan storage:link
 php artisan serve
 ```
 
-Default super admin (from seeder / `.env`):
+Set `MASTER_ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` in `backend/.env` before seeding: they create the first super admin. There is no public admin sign-up; super admins add staff under **Admin → Users**.
 
-- Email: `admin@kibehosanctuary.org`
-- Password: `ChangeMeNow!123`
-
-Change `ADMIN_PASSWORD` in `backend/.env` before production.
+Review admin accounts with `php artisan admin:users`; change a password and sign everyone out with `php artisan admin:password you@example.org`.
 
 ### 2. Frontend
 

@@ -3,48 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function registrationStatus()
-    {
-        return response()->json([
-            'open' => (bool) config('admin.registration_open'),
-        ]);
-    }
-
-    public function register(Request $request)
-    {
-        if (! config('admin.registration_open')) {
-            throw ValidationException::withMessages([
-                'email' => ['Admin registration is closed.'],
-            ]);
-        }
-
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::defaults()],
-        ]);
-
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => strtolower(trim($data['email'])),
-            'password' => $data['password'], // hashed cast
-            'role' => 'super_admin',
-        ]);
-
-        Auth::login($user, true);
-        $request->session()->regenerate();
-
-        return response()->json(['user' => $user], 201);
-    }
-
     public function login(Request $request)
     {
         $credentials = $request->validate([

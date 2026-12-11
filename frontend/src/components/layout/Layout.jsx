@@ -5,8 +5,8 @@ import { useLocale } from '@context/LocaleContext'
 import { getPageFallback } from '@data/pages/content'
 import { mergePageContent } from '@data/pages/mergePageContent'
 import { sectionKeyForPath } from '@data/pages/registry'
-import { cmsKeyForPath, parseLocalizedPathname, stripLocale } from '@i18n/localizedPath'
-import { applyPageSeo, DEFAULT_SEO, stripHtml } from '@utils/seo'
+import { cmsKeyForPath, parseLocalizedPathname, stripLocale, remapPathForLocale } from '@i18n/localizedPath'
+import { applyLanguageAlternates, applyPageSeo, DEFAULT_SEO, stripHtml } from '@utils/seo'
 import { bindScrollRise } from '@utils/scrollRise'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -41,7 +41,7 @@ export default function Layout({ hasHero = false }) {
   const { pathname } = useLocation()
   const pageRef = useRef(null)
   const { company, section, pages } = useContent()
-  const { t, locale, defaultLocale } = useLocale()
+  const { t, locale, locales, defaultLocale } = useLocale()
   const pathOnly = stripLocale(pathname)
   const isEventPage = /^\/pilgrimages\/[^/]+$/.test(pathOnly)
 
@@ -50,6 +50,13 @@ export default function Layout({ hasHero = false }) {
   }, [pathname])
 
   useLayoutEffect(() => bindScrollRise(pageRef.current), [pathname])
+
+  useEffect(() => {
+    applyLanguageAlternates(
+      (locales || []).map(({ code }) => ({ lang: code, path: remapPathForLocale(pathname, code, pages, defaultLocale) })),
+      remapPathForLocale(pathname, defaultLocale, pages, defaultLocale),
+    )
+  }, [pathname, locales, pages, defaultLocale])
 
   useEffect(() => {
     if (pathOnly === '/') {

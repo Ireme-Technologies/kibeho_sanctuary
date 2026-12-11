@@ -3,7 +3,6 @@ import {
   fetchUser,
   login as apiLogin,
   logout as apiLogout,
-  registerAdmin as apiRegisterAdmin,
   clientLogin as apiClientLogin,
   clientRegister as apiClientRegister,
 } from '@api/cms'
@@ -39,11 +38,6 @@ export function AuthProvider({ children }) {
       refreshUser,
       async login(email, password) {
         const result = await apiLogin(email, password)
-        setUser(result.user)
-        return result.user
-      },
-      async registerAdmin(payload) {
-        const result = await apiRegisterAdmin(payload)
         setUser(result.user)
         return result.user
       },

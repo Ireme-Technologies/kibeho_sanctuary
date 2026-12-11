@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, MessageCircle } from 'lucide-react'
 import { useLocale } from '@context/LocaleContext'
+import FormPrivacy from '@components/FormPrivacy'
 import { submitEnquiry } from '@api/cms'
 import styles from './payments/payments.module.css'
 
@@ -16,19 +17,13 @@ function emptyValues() {
     phone: '',
     message: '',
     channel: 'email',
+    publishConsent: false,
   }
 }
 
-export default function PrivateEnquiryForm({
-  kind = 'prayer',
-  title,
-  messageLabel,
-  messagePlaceholder,
-  showShare = false,
-}) {
+export default function PrivateEnquiryForm({ kind = 'prayer' }) {
   const { t } = useLocale()
   const meta = KIND_META[kind] || KIND_META.prayer
-  const formTitle = title || (kind === 'testimony' ? 'Share your testimony' : 'Prayer intention')
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
@@ -44,7 +39,7 @@ export default function PrivateEnquiryForm({
   const validate = () => {
     const next = {}
     if (!values.name.trim()) next.name = t('offer.nameRequired')
-    if (!values.message.trim()) next.message = messageLabel || 'Please share your intention.'
+    if (!values.message.trim()) next.message = t('private.required')
     if (values.channel === 'email') {
       if (!values.email.trim()) next.email = t('offer.emailRequired')
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) next.email = t('offer.validEmail')
@@ -73,13 +68,14 @@ export default function PrivateEnquiryForm({
         message: lines.join('\n'),
         enquiry_type: meta.enquiryType,
         channel: values.channel,
+        ...(kind === 'testimony' ? { publish_consent: values.publishConsent } : {}),
       })
       if (values.channel === 'whatsapp' && result.whatsapp_url) {
         window.open(result.whatsapp_url, '_blank', 'noopener,noreferrer')
       }
       setStatus('success')
       setFeedback(
-        values.channel === 'whatsapp' ? t('offer.thanksWhatsapp') : t('offer.thanksEmail')
+        (result.reference ? `${result.reference} · ` : '') + (values.channel === 'whatsapp' ? t('private.thanksWhatsapp') : t('private.thanks'))
       )
       setValues(emptyValues())
     } catch (err) {
@@ -91,18 +87,18 @@ export default function PrivateEnquiryForm({
   return (
     <div className={styles.formCard} id="pledge">
       <div className={styles.formHead}>
-        <h2>{formTitle}</h2>
+        <h2>{t(`private.${kind}`)}</h2>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
         <div className={styles.field}>
-          <label htmlFor="private-message">{messageLabel || 'Your message'}</label>
+          <label htmlFor="private-message">{t(`private.${kind}Field`)}</label>
           <textarea
             id="private-message"
             value={values.message}
             onChange={handleChange('message')}
             rows={5}
-            placeholder={messagePlaceholder || ''}
+            placeholder={t(`private.${kind}Hint`)}
           />
           {errors.message ? <p className={styles.error}>{errors.message}</p> : null}
         </div>
@@ -152,15 +148,23 @@ export default function PrivateEnquiryForm({
           </div>
         </div>
 
+        {kind === 'testimony' ? (
+          <label style={{ display: 'block', marginBottom: '1rem' }}>
+            <input type="checkbox" checked={values.publishConsent} onChange={(e) => setField('publishConsent', e.target.checked)} />{' '}
+            {t('private.consent')}
+          </label>
+        ) : null}
+
         <button className={`${styles.solidBtn} ${styles.submit}`} type="submit" disabled={status === 'submitting'}>
           {status === 'submitting'
             ? t('offer.sending')
             : values.channel === 'whatsapp'
-              ? t('offer.submitPledgeWhatsapp')
-              : t('offer.submitPledgeEmail')}
+              ? t('private.sendWhatsapp')
+              : t('private.send')}
         </button>
         {status === 'success' ? <p className={styles.success}>{feedback}</p> : null}
         {status === 'error' ? <p className={styles.error}>{feedback}</p> : null}
+        <FormPrivacy />
       </form>
     </div>
   )

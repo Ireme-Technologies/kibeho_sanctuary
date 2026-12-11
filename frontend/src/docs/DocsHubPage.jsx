@@ -103,22 +103,17 @@ export default function DocsHubPage() {
         (settings, languages, pages, listings, backup). Evaluators can also read the proposed solution.
       </div>
 
-      <section className={styles.creds} aria-label="Demo admin credentials">
-        <h2>Admin credentials (demo testing)</h2>
+      <section className={styles.creds} aria-label="Admin access">
+        <h2>Admin access</h2>
         <dl>
           <dt>Login URL</dt>
           <dd>
             <a href="/admin/login">/admin/login</a>
           </dd>
-          <dt>Email</dt>
-          <dd>admin@kibeho.org</dd>
-          <dt>Password</dt>
-          <dd>KibehoAdmin@202!</dd>
         </dl>
         <p>
-          Use these credentials only on the evaluation demo. Follow the{' '}
+          Ask the project administrator for a personal account. Follow the{' '}
           <Link to="/docs/sitemap-and-admin-guide">administrator user guide</Link> while signed in.
-          Change passwords on handover to production.
         </p>
       </section>
 

@@ -15,7 +15,7 @@ class TravelRouteController extends Controller
         $locale = Locale::fromRequest($request);
         $query = TravelRoute::query()->orderBy('sort_order')->orderBy('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -28,7 +28,7 @@ class TravelRouteController extends Controller
     {
         $locale = Locale::fromRequest($request);
 
-        if (! Auth::guard('web')->user() && ! $travelRoute->is_published) {
+        if (! Auth::guard('web')->user()?->isStaff() && ! $travelRoute->is_published) {
             abort(404);
         }
 

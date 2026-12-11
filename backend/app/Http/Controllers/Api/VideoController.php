@@ -16,7 +16,7 @@ class VideoController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Video::query()->orderBy('sort_order')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -30,7 +30,7 @@ class VideoController extends Controller
         $locale = Locale::fromRequest($request);
         $query = Video::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

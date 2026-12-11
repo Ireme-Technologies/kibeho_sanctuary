@@ -11,6 +11,7 @@ class PilgrimEnquiry extends Model
     protected $table = 'pilgrim_enquiries';
 
     protected $fillable = [
+        'publish_consent',
         'name',
         'email',
         'phone',
@@ -48,5 +49,10 @@ class PilgrimEnquiry extends Model
     public function documents(): HasMany
     {
         return $this->hasMany(PilgrimEnquiryDocument::class)->orderByDesc('created_at');
+    }
+
+    public function getReferenceAttribute(): string
+    {
+        return 'KIB-'.str_pad((string) $this->id, 6, '0', STR_PAD_LEFT);
     }
 }

@@ -10,6 +10,7 @@ import {
 import { useInView } from '@hooks/useInView'
 import { Link } from 'react-router-dom'
 import { useContent } from '@context/ContentContext'
+import FormPrivacy from '@components/FormPrivacy'
 import { submitEnquiry } from '@api/cms'
 import { getVisibleSocials, resolveSocialIcon } from '@utils/socials'
 import RichText from '@components/ui/RichText'
@@ -216,7 +217,8 @@ export default function ContactMain() {
                 {statusMessage || contactFormLabels.errorMessage}
               </p>
             )}
-          </form>
+            <FormPrivacy />
+      </form>
         </div>
 
         {/* ── INFO PANEL (glassmorphism, dark) ────────── */}

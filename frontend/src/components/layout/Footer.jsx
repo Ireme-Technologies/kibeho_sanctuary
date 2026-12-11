@@ -208,7 +208,7 @@ export default function Footer() {
       <div className={styles.bottomBar}>
         <div className={`container ${styles.bottomInner}`}>
           <p>
-            © {new Date().getFullYear()} {brandName}. {t('allRights')}
+            © {new Date().getFullYear()} {brandName}. {t('allRights')} <LocalizedLink to="/privacy">{{ fr: 'Confidentialité', de: 'Datenschutz' }[locale] || 'Privacy'}</LocalizedLink>
           </p>
           <p className={styles.bottomNote}>{t('placeOfFaith')}</p>
         </div>

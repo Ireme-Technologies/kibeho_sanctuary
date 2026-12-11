@@ -16,7 +16,7 @@ class ShrineProjectController extends Controller
         $locale = Locale::fromRequest($request);
         $query = ShrineProject::query()->orderBy('sort_order')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -34,7 +34,7 @@ class ShrineProjectController extends Controller
         $locale = Locale::fromRequest($request);
         $query = ShrineProject::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

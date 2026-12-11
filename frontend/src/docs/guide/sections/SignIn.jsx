@@ -11,23 +11,19 @@ export default function GuideSignIn() {
                   </div>
                   <h3>Sign in (evaluation demo)</h3>
                   <div className={styles.creds}>
-                    <h2>Admin credentials</h2>
+                    <h2>Admin access</h2>
                     <dl>
                       <dt>Login URL</dt>
                       <dd>
                         <a href="/admin/login">/admin/login</a>
                       </dd>
-                      <dt>Email</dt>
-                      <dd>admin@kibeho.org</dd>
-                      <dt>Password</dt>
-                      <dd>KibehoAdmin@202!</dd>
                     </dl>
                   </div>
                   <ol>
                     <li>
                       Open <a href="/admin/login">/admin/login</a>.
                     </li>
-                    <li>Enter the demo email and password above (or production credentials after handover).</li>
+                    <li>Enter the email and password of your personal account (ask the project administrator for one).</li>
                     <li>Change your password under the profile menu → <strong>My account</strong> after first login on production.</li>
                   </ol>
                   <h3>Admin sidebar (what each item does)</h3>

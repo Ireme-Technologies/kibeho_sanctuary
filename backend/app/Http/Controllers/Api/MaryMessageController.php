@@ -15,7 +15,7 @@ class MaryMessageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = MaryMessage::query()->orderBy('sort_order')->orderBy('number')->orderBy('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -29,7 +29,7 @@ class MaryMessageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = MaryMessage::query()->where('id', $maryMessage);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

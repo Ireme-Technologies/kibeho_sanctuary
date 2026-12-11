@@ -16,7 +16,7 @@ class NewsPostController extends Controller
         $locale = Locale::fromRequest($request);
         $query = NewsPost::query()->orderByDesc('published_at')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -38,7 +38,7 @@ class NewsPostController extends Controller
         $locale = Locale::fromRequest($request);
         $query = NewsPost::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

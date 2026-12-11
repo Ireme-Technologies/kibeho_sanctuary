@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, ChevronDown, ExternalLink, LogOut, UserRound } from 'lucide-react'
+import { api } from '@api/client'
 import { useAuth } from '@context/AuthContext'
 import { useContent } from '@context/ContentContext'
 import styles from './admin.module.css'
@@ -12,12 +13,47 @@ function getInitials(name = '', email = '') {
   return source.slice(0, 2).toUpperCase()
 }
 
+const ROLE_LABELS = {
+  super_admin: 'Administrator',
+  publisher: 'Publisher',
+  editor: 'Editor',
+  translator: 'Translator',
+  media_manager: 'Media manager',
+  pilgrim_office: 'Pilgrim office',
+}
+
 function roleLabel(user) {
-  if (!user) return 'Admin'
-  if (user.is_master_admin) return 'Master Admin'
-  if (user.role === 'editor') return 'Editor'
-  if (user.role === 'super_admin') return 'Admin'
-  return 'Admin'
+  if (user?.is_master_admin) return 'Master Admin'
+  const label = ROLE_LABELS[user?.role] || 'Staff'
+  return user?.can_publish && !['super_admin', 'publisher'].includes(user?.role) ? `${label} · approving` : label
+}
+
+/* A deputy approver works as a publisher while the delegation lasts (same rule as the server). */
+const accessRole = (user) => (user?.can_publish && user?.role !== 'super_admin' ? 'publisher' : user?.role)
+
+const ACT_AS_KEY = 'kibeho.actAs'
+function switchTo(id) {
+  if (id) sessionStorage.setItem(ACT_AS_KEY, String(id))
+  else sessionStorage.removeItem(ACT_AS_KEY)
+  window.location.assign('/admin')
+}
+
+/* The server enforces these rules; this only hides screens a role cannot use. */
+const ADMIN_ONLY = ['menus', 'buttons', 'settings', 'form-routing', 'backup', 'users']
+const PILGRIM = ['event-registrations', 'accommodation-reservations', 'enquiries']
+const MEDIA = ['gallery', 'videos']
+
+function canOpen(user, to) {
+  const screen = to.replace(/^\/admin\/?/, '')
+  const role = accessRole(user)
+  if (role === 'super_admin' || !screen) return true
+  if (ADMIN_ONLY.includes(screen)) return false
+  if (role === 'pilgrim_office') return PILGRIM.includes(screen)
+  if (role === 'media_manager') return MEDIA.includes(screen)
+  if (PILGRIM.includes(screen)) return role === 'publisher'
+  if (screen === 'translations') return role === 'publisher'
+  if (screen === 'gallery') return role !== 'translator'
+  return true
 }
 
 export default function AdminLayout() {
@@ -26,10 +62,37 @@ export default function AdminLayout() {
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
+  const { pathname } = useLocation()
+  const [reviewCount, setReviewCount] = useState(0)
+  const reviews = ['super_admin', 'publisher', 'editor', 'translator'].includes(accessRole(user))
+  const acting = Boolean(user?.acting_admin_name)
+  const [staff, setStaff] = useState([])
+
+  // The server ignored the request to act as someone (for example, their account was removed).
+  useEffect(() => {
+    if (user && !acting && sessionStorage.getItem(ACT_AS_KEY)) sessionStorage.removeItem(ACT_AS_KEY)
+  }, [user, acting])
+
+  useEffect(() => {
+    if (user?.role !== 'super_admin' || acting) return
+    api('/api/users')
+      .then((rows) => setStaff(rows.filter((row) => row.role !== 'super_admin' && row.role !== 'client')))
+      .catch(() => {})
+  }, [user?.role, acting])
+
+  useEffect(() => {
+    if (!reviews) return undefined
+    const load = () => api('/api/content-changes/count').then((data) => setReviewCount(data.count || 0)).catch(() => {})
+    load()
+    window.addEventListener('cms:review-changed', load)
+    return () => window.removeEventListener('cms:review-changed', load)
+  }, [reviews, pathname])
   const logoSrc = company?.logo || '/images/logo/logo-transparent.png'
 
   const links = [
     { to: '/admin', label: 'Dashboard', end: true },
+    { to: '/admin/review', label: `${user?.can_publish ? 'Review & publish' : 'My changes'}${reviewCount ? ` (${reviewCount})` : ''}` },
+    { to: '/admin/translation-status', label: 'Translation status' },
     { to: '/admin/menus', label: 'Site menus' },
     { to: '/admin/buttons', label: 'Site buttons' },
     { to: '/admin/sections', label: 'Site pages' },
@@ -56,11 +119,12 @@ export default function AdminLayout() {
     { to: '/admin/gallery', label: 'Media gallery' },
     { to: '/admin/videos', label: 'Videos (YouTube)' },
     { to: '/admin/enquiries', label: 'Enquiries' },
+    { to: '/admin/form-routing', label: 'Form recipients' },
     { to: '/admin/audit', label: 'CMS audit' },
     { to: '/admin/settings', label: 'Settings' },
     { to: '/admin/backup', label: 'Backup & restore' },
-    ...(user?.can_manage_users ? [{ to: '/admin/users', label: 'Users' }] : []),
-  ]
+    { to: '/admin/users', label: 'Users' },
+  ].filter((link) => canOpen(user, link.to))
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -80,6 +144,7 @@ export default function AdminLayout() {
 
   const handleLogout = async () => {
     setMenuOpen(false)
+    if (acting) return switchTo(null)
     await logout()
     navigate('/admin/login')
   }
@@ -121,6 +186,13 @@ export default function AdminLayout() {
           </div>
 
           <div className={styles.appHeaderRight}>
+            {staff.length ? (
+              <select aria-label="View the dashboard as" className={styles.viewSiteLink} style={{ width: "auto", flex: "none" }} value=""
+                onChange={(e) => e.target.value && switchTo(e.target.value)}>
+                <option value="">View as…</option>
+                {staff.map((row) => <option key={row.id} value={row.id}>{row.name} · {ROLE_LABELS[row.role] || row.role}</option>)}
+              </select>
+            ) : null}
             <a
               href="/docs/sitemap-and-admin-guide"
               className={styles.viewSiteLink}
@@ -180,7 +252,7 @@ export default function AdminLayout() {
                     onClick={handleLogout}
                   >
                     <LogOut size={16} aria-hidden="true" />
-                    Log out
+                    {acting ? 'Back to my account' : 'Log out'}
                   </button>
                 </div>
               )}
@@ -189,6 +261,13 @@ export default function AdminLayout() {
         </header>
 
         <main className={styles.main}>
+          {acting ? (
+            <div className={styles.card} role="status" style={{ marginBottom: '1rem', borderLeft: '4px solid #b7791f' }}>
+              <strong>You are working as {user.name} ({roleLabel(user)}).</strong>{' '}
+              You see and can do only what they can. Changes are recorded as “{user.name} (by {user.acting_admin_name})”.{' '}
+              <button type="button" className={styles.btn} onClick={() => switchTo(null)}>Back to my account</button>
+            </div>
+          ) : null}
           <Outlet />
         </main>
 

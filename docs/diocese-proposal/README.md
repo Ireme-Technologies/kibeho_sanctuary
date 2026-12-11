@@ -20,7 +20,7 @@ Share these with the Diocese evaluation committee:
 | Download — sitemap & admin guide | `https://demo.iremetech.com/evaluation-downloads/sitemap-and-admin-guide.md` |
 | Download — server requirements | `https://demo.iremetech.com/evaluation-downloads/server-requirements.md` |
 
-**Demo admin:** `admin@kibeho.org` / `KibehoAdmin@202!`  
+**Demo admin:** ask the project administrator for a personal account  
 
 **Content note:** Demo text and images are provisional and will be updated as official content is provided.
 

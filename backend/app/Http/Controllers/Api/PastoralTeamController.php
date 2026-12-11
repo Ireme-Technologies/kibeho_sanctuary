@@ -16,7 +16,7 @@ class PastoralTeamController extends Controller
         $locale = Locale::fromRequest($request);
         $query = PastoralTeamMember::query()->orderBy('sort_order')->orderBy('id');
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 
@@ -30,7 +30,7 @@ class PastoralTeamController extends Controller
         $locale = Locale::fromRequest($request);
         $query = PastoralTeamMember::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()) {
+        if (! Auth::guard('web')->user()?->isStaff()) {
             $query->where('is_published', true);
         }
 

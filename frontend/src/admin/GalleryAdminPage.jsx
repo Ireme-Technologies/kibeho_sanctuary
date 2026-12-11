@@ -401,16 +401,24 @@ export default function GalleryAdminPage() {
       id: item.id,
       name: item.original_name || item.path,
       alt: item.alt || '',
+      caption: item.caption || '',
+      photographer: item.photographer || '',
+      copyright: item.copyright || '',
+      usage_rights: item.usage_rights || 'unknown',
+      taken_on: item.taken_on || '',
+      location: item.location || '',
+      tags: (item.tags || []).join(', '),
+      has_original: item.has_original,
       translations: item.translations || {},
     })
     setAltLocale(defaultLocale || 'en')
   }
 
-  const setAltField = (value) => {
+  const setAltField = (value, field = 'alt') => {
     setAltEditor((current) => {
       if (!current) return current
       if (altLocale === (defaultLocale || 'en')) {
-        return { ...current, alt: value }
+        return { ...current, [field]: value }
       }
       return {
         ...current,
@@ -418,7 +426,7 @@ export default function GalleryAdminPage() {
           ...(current.translations || {}),
           [altLocale]: {
             ...(current.translations?.[altLocale] || {}),
-            alt: value,
+            [field]: value,
           },
         },
       }
@@ -437,13 +445,20 @@ export default function GalleryAdminPage() {
     try {
       await updateMedia(altEditor.id, {
         alt: altEditor.alt || null,
+        caption: altEditor.caption || null,
+        photographer: altEditor.photographer || null,
+        copyright: altEditor.copyright || null,
+        usage_rights: altEditor.usage_rights,
+        taken_on: altEditor.taken_on || null,
+        location: altEditor.location || null,
+        tags: altEditor.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
         translations: altEditor.translations || {},
       })
       await loadUploads()
       setAltEditor(null)
-      setFlash({ type: 'success', message: 'Alt text saved for all languages.' })
+      setFlash({ type: 'success', message: 'Photo details saved.' })
     } catch (err) {
-      setFlash({ type: 'error', message: err.message || 'Failed to save alt text.' })
+      setFlash({ type: 'error', message: err.message || 'Failed to save photo details.' })
     } finally {
       setAltSaving(false)
     }
@@ -660,7 +675,7 @@ export default function GalleryAdminPage() {
                       className={`${styles.btn} ${styles.btnSecondary}`}
                       onClick={() => openAltEditor(item)}
                     >
-                      Edit alt
+                      Details
                     </button>
                     <ReplaceButton
                       disabled={busyKey === `media-${item.id}`}
@@ -759,7 +774,7 @@ export default function GalleryAdminPage() {
                       className={`${styles.btn} ${styles.btnSecondary}`}
                       onClick={() => openAltEditor(item)}
                     >
-                      Edit alt
+                      Details
                     </button>
                     <ReplaceButton
                       disabled={busyKey === `media-${item.id}`}
@@ -831,7 +846,7 @@ export default function GalleryAdminPage() {
 
       <Modal
         open={Boolean(altEditor)}
-        title={altEditor ? `Alt text — ${altEditor.name}` : 'Alt text'}
+        title={altEditor ? `Photo details: ${altEditor.name}` : 'Photo details'}
         onClose={() => !altSaving && setAltEditor(null)}
       >
         <p className={styles.muted}>
@@ -845,7 +860,7 @@ export default function GalleryAdminPage() {
           locales={workspaceLocales}
           form={altEditor}
           setForm={setAltEditor}
-          fields={['alt']}
+          fields={['alt', 'caption']}
         />
         <div className={styles.field} style={{ marginTop: '1rem' }}>
           <label htmlFor="media-alt">Alt text</label>
@@ -856,9 +871,37 @@ export default function GalleryAdminPage() {
             placeholder="Short description of the image"
           />
         </div>
+        {altEditor ? (
+          <>
+            <div className={styles.field}>
+              <label htmlFor="media-caption">Caption</label>
+              <textarea id="media-caption" rows={2}
+                value={altLocale === (defaultLocale || 'en') ? altEditor.caption : altEditor.translations?.[altLocale]?.caption || ''}
+                onChange={(e) => setAltField(e.target.value, 'caption')} />
+            </div>
+            <div className={styles.fieldRow}>
+              {[['photographer', 'Photographer or source', 'text'], ['copyright', 'Copyright owner', 'text'], ['taken_on', 'Date taken', 'date'], ['location', 'Place', 'text'], ['tags', 'Tags (comma separated)', 'text']].map(([key, label, type]) => (
+                <div className={styles.field} key={key}>
+                  <label htmlFor={`media-${key}`}>{label}</label>
+                  <input id={`media-${key}`} type={type} value={altEditor[key]} onChange={(e) => setAltEditor({ ...altEditor, [key]: e.target.value })} />
+                </div>
+              ))}
+              <div className={styles.field}>
+                <label htmlFor="media-rights">Usage rights</label>
+                <select id="media-rights" value={altEditor.usage_rights} onChange={(e) => setAltEditor({ ...altEditor, usage_rights: e.target.value })}>
+                  <option value="unknown">Not yet checked</option>
+                  <option value="owned">Owned by the Shrine</option>
+                  <option value="licensed">Used with permission</option>
+                  <option value="restricted">Do not publish (removed from the gallery)</option>
+                </select>
+              </div>
+            </div>
+            {altEditor.has_original ? <p className={styles.muted}>The full-quality original is kept in the archive.</p> : null}
+          </>
+        ) : null}
         <div className={styles.assetActions} style={{ marginTop: '1rem' }}>
           <button type="button" className={styles.btn} disabled={altSaving} onClick={saveAltEditor}>
-            {altSaving ? 'Saving…' : 'Save alt text'}
+            {altSaving ? 'Saving…' : 'Save details'}
           </button>
           <button
             type="button"
