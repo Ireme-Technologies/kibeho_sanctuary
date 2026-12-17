@@ -31,7 +31,27 @@ class MediaController extends Controller
             $query->where('show_in_gallery', true)->orderBy('gallery_sort')->orderByDesc('id');
         }
 
+        // Pickers ask for one kind of file: image, video, or both
+        $type = $request->string('type')->toString();
+        if ($type === 'image' || $type === 'video') {
+            $query->where('mime_type', 'like', $type.'/%');
+        } elseif ($type === 'visual') {
+            $query->where(fn ($q) => $q->where('mime_type', 'like', 'image/%')->orWhere('mime_type', 'like', 'video/%'));
+        }
+
         $locale = Locale::fromRequest($request);
+
+        // Pickers load the library a page at a time (newest first)
+        if ($request->filled('per_page')) {
+            $page = $query->orderByDesc('id')->paginate(min(max($request->integer('per_page'), 1), 100));
+
+            return response()->json([
+                'data' => collect($page->items())->map(fn (Media $media) => $this->transform($media, $locale))->values(),
+                'page' => $page->currentPage(),
+                'lastPage' => $page->lastPage(),
+                'total' => $page->total(),
+            ]);
+        }
 
         return response()->json(
             $query->get()->map(fn (Media $media) => $this->transform($media, $locale))->values()

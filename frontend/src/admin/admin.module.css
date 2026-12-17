@@ -1817,10 +1817,12 @@
 
 .mediaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-auto-rows: 110px;
+  align-content: start;
   gap: 0.5rem;
   margin-top: 0.75rem;
-  max-height: 240px;
+  max-height: 360px;
   overflow: auto;
   padding: 0.5rem;
   border: 1px solid var(--admin-border);
@@ -1829,6 +1831,8 @@
 
 .mediaThumb {
   position: relative;
+  height: 100%;
+  min-height: 0;
   border: 2px solid transparent;
   background: var(--admin-bg);
   padding: 0;
@@ -2866,4 +2870,16 @@
   .auditLangGrid {
     grid-template-columns: 1fr;
   }
+}
+
+.mediaPager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.mediaPager .muted {
+  margin: 0;
 }

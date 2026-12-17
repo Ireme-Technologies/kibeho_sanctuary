@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { fetchMedia, uploadMedia } from '@api/cms'
+import { useRef, useState } from 'react'
+import { uploadMedia } from '@api/cms'
+import { useMediaLibrary, MediaPager } from './useMediaLibrary'
 import { compressImageFile, MAX_IMAGE_BYTES } from '@utils/compressImage'
 import { confirmDelete } from './confirmDelete'
 import styles from '../admin.module.css'
@@ -18,20 +19,13 @@ export default function MultiImageField({
   const urls = Array.isArray(value) ? value.filter(Boolean) : []
   const urlsRef = useRef(urls)
   urlsRef.current = urls
-  const [library, setLibrary] = useState([])
   const [openLibrary, setOpenLibrary] = useState(false)
+  const lib = useMediaLibrary(openLibrary, 'image')
+  const library = lib.items
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [uploading, setUploading] = useState(false)
 
-  const loadLibrary = async () => {
-    const items = await fetchMedia()
-    setLibrary(items.filter((item) => (item.mime_type || '').startsWith('image/')))
-  }
-
-  useEffect(() => {
-    if (openLibrary) loadLibrary().catch((err) => setError(err.message))
-  }, [openLibrary])
 
   const setUrls = (updater) => {
     const current = urlsRef.current
@@ -170,7 +164,9 @@ export default function MultiImageField({
       </div>
       {notice && <p className={styles.muted}>{notice}</p>}
       {error && <p className={styles.error}>{error}</p>}
+      {openLibrary && lib.error ? <p className={styles.error}>{lib.error}</p> : null}
       {openLibrary && (
+        <>
         <div className={styles.mediaGrid}>
           {library.map((item) => (
             <button
@@ -183,8 +179,10 @@ export default function MultiImageField({
               <img src={item.url} alt={item.alt || ''} />
             </button>
           ))}
-          {!library.length && <p className={styles.muted}>No images in the library yet.</p>}
+          {!library.length && !lib.loading && <p className={styles.muted}>No images in the library yet.</p>}
         </div>
+        <MediaPager library={lib} />
+        </>
       )}
     </div>
   )

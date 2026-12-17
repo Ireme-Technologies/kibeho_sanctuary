@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { fetchMedia, uploadMedia } from '@api/cms'
+import { useState } from 'react'
+import { uploadMedia } from '@api/cms'
+import { useMediaLibrary, MediaPager } from './useMediaLibrary'
 import { compressImageFile, MAX_IMAGE_BYTES } from '@utils/compressImage'
 import { confirmDelete } from './confirmDelete'
 import styles from '../admin.module.css'
@@ -19,8 +20,9 @@ export default function MediaField({
   folder = 'uploads',
   accept = 'image',
 }) {
-  const [library, setLibrary] = useState([])
   const [openLibrary, setOpenLibrary] = useState(false)
+  const lib = useMediaLibrary(openLibrary, accept === 'video' ? 'video' : accept === 'both' ? 'visual' : 'image')
+  const library = lib.items
   const [error, setError] = useState('')
   const [uploading, setUploading] = useState(false)
   const [notice, setNotice] = useState('')
@@ -28,25 +30,6 @@ export default function MediaField({
   const acceptAttr =
     accept === 'video' ? 'video/mp4,video/webm' : accept === 'both' ? 'image/*,video/mp4,video/webm' : 'image/*'
 
-  const filterLibrary = (items) => {
-    if (accept === 'video') return items.filter((item) => (item.mime_type || '').startsWith('video/'))
-    if (accept === 'both') {
-      return items.filter((item) => {
-        const mime = item.mime_type || ''
-        return mime.startsWith('image/') || mime.startsWith('video/')
-      })
-    }
-    return items.filter((item) => (item.mime_type || '').startsWith('image/'))
-  }
-
-  const loadLibrary = async () => {
-    const items = await fetchMedia()
-    setLibrary(filterLibrary(items))
-  }
-
-  useEffect(() => {
-    if (openLibrary) loadLibrary().catch((err) => setError(err.message))
-  }, [openLibrary])
 
   const isVideoUrl = (url) => /\.(mp4|webm)(\?|$)/i.test(url || '')
 
@@ -130,7 +113,9 @@ export default function MediaField({
       </div>
       {notice && <p className={styles.muted}>{notice}</p>}
       {error && <p className={styles.error}>{error}</p>}
+      {openLibrary && lib.error ? <p className={styles.error}>{lib.error}</p> : null}
       {openLibrary && (
+        <>
         <div className={styles.mediaGrid}>
           {library.map((item) => {
             const video = (item.mime_type || '').startsWith('video/')
@@ -153,8 +138,10 @@ export default function MediaField({
               </button>
             )
           })}
-          {!library.length && <p className={styles.muted}>No matching media in the library yet.</p>}
+          {!library.length && !lib.loading && <p className={styles.muted}>No matching media in the library yet.</p>}
         </div>
+        <MediaPager library={lib} />
+        </>
       )}
     </div>
   )

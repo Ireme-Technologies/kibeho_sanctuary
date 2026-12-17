@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Link from '@tiptap/extension-link'
@@ -41,7 +41,8 @@ import {
   Unlink,
   Youtube as YoutubeIcon,
 } from 'lucide-react'
-import { fetchMedia, uploadMedia } from '@api/cms'
+import { uploadMedia } from '@api/cms'
+import { useMediaLibrary, MediaPager } from './useMediaLibrary'
 import { compressImageFile, MAX_IMAGE_BYTES } from '@utils/compressImage'
 import styles from '../admin.module.css'
 
@@ -89,7 +90,6 @@ export default function RichTextEditor({
   minHeight = 220,
 }) {
   const [mediaOpen, setMediaOpen] = useState(false)
-  const [library, setLibrary] = useState([])
   const [uploading, setUploading] = useState(false)
   const [mediaError, setMediaError] = useState('')
 
@@ -143,19 +143,8 @@ export default function RichTextEditor({
     }
   }, [value, editor])
 
-  const loadLibrary = useCallback(async () => {
-    setMediaError('')
-    try {
-      const items = await fetchMedia()
-      setLibrary(items.filter((item) => (item.mime_type || '').startsWith('image/')))
-    } catch (err) {
-      setMediaError(err.message || 'Failed to load media library')
-    }
-  }, [])
-
-  useEffect(() => {
-    if (mediaOpen) loadLibrary()
-  }, [mediaOpen, loadLibrary])
+  const lib = useMediaLibrary(mediaOpen, 'image')
+  const library = lib.items
 
   if (!editor) return null
 
@@ -430,7 +419,7 @@ export default function RichTextEditor({
             </button>
           </div>
           <p className={styles.muted}>Upload landscape images only.</p>
-          {mediaError ? <p className={styles.error}>{mediaError}</p> : null}
+          {mediaError || lib.error ? <p className={styles.error}>{mediaError || lib.error}</p> : null}
           <div className={styles.mediaGrid}>
             {library.map((item) => (
               <button
@@ -443,10 +432,11 @@ export default function RichTextEditor({
                 <img src={item.url} alt={item.alt || ''} />
               </button>
             ))}
-            {!library.length && !mediaError ? (
+            {!library.length && !mediaError && !lib.loading ? (
               <p className={styles.muted}>No images in the library yet.</p>
             ) : null}
           </div>
+          <MediaPager library={lib} />
         </div>
       ) : null}
 

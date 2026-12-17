@@ -353,6 +353,8 @@ const patterns = [
   [/^Add (.+) translation$/, (m, t) => `Ajouter la traduction ${t(m[1])}`],
   [/^AI draft of “(.+)” is waiting for review\.$/, (m) => `Le brouillon IA de « ${m[1]} » attend la relecture.`],
   ...nounPatterns,
+  [/^Page (\d+) of (\d+)$/, 'Page $1 sur $2'],
+  [/^(\d+) files?$/, '$1 fichier(s)'],
   [/^(\d+) item\(s\) could not be drafted\. Try them again one by one\.$/, (m) => `${m[1]} élément(s) n’ont pas pu être rédigés. Réessayez-les un par un.`],
 ]
 

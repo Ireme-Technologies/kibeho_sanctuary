@@ -985,4 +985,6 @@ export default {
   'Move down': 'Descendre',
   'Order': 'Ordre',
   'Portrait or landscape photos both work — the whole photo is shown on the card.': 'Les photos en portrait ou en paysage conviennent — la photo entière est affichée sur la carte.',
+  Previous: 'Précédent',
+  Next: 'Suivant',
 }
