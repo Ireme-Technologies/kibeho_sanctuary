@@ -297,13 +297,14 @@ class Locale
                 $out[$key] = (string) $values;
                 continue;
             }
-            $out[$key] = self::filled($values[$requested] ?? null)
-                ? $values[$requested]
-                : (self::filled($values[$default] ?? null)
-                    ? $values[$default]
-                    : (self::filled($values['en'] ?? null)
-                        ? $values['en']
-                        : (string) (reset($values) ?: $key)));
+            // Never fall back to a third language: a missing English text must not show the German one.
+            // Keys with no text in the requested or default language are left out, so the site uses its own.
+            foreach ([$requested, $default, 'en'] as $code) {
+                if (self::filled($values[$code] ?? null)) {
+                    $out[$key] = $values[$code];
+                    break;
+                }
+            }
         }
 
         return $out;
@@ -430,6 +431,13 @@ class Locale
             }
             if (! isset($strings[$key]) || ! is_array($strings[$key])) {
                 $strings[$key] = $row;
+                continue;
+            }
+            // Fill only languages the stored row lacks; text edited in the admin always wins.
+            foreach ($row as $code => $text) {
+                if (! self::filled($strings[$key][$code] ?? null) && self::filled($text)) {
+                    $strings[$key][$code] = $text;
+                }
             }
         }
 

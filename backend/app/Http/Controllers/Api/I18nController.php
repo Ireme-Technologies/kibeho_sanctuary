@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\TranslationTracker;
 use App\Support\Locale;
 use Illuminate\Http\Request;
 
@@ -60,7 +61,9 @@ class I18nController extends Controller
             $current['strings'] = $data['strings'];
         }
 
+        $before = Locale::publicCodes();
         $current = Locale::pack($current);
+        $this->refuseUnfinished(array_diff($current['publicLocales'], $before, [$current['defaultLocale']]), $current);
         Locale::forgetCache();
         Setting::updateOrCreate(['key' => 'i18n'], ['value' => $current]);
         Locale::forgetCache();
@@ -97,6 +100,26 @@ class I18nController extends Controller
         }
 
         return is_array($raw) ? $raw : [];
+    }
+
+    /**
+     * A language goes on the public site only once every item is translated
+     * and approved, so visitors never see a page that mixes two languages.
+     *
+     * @param  array<int, string>  $added
+     * @param  array<string, mixed>  $pack
+     */
+    private function refuseUnfinished(array $added, array $pack): void
+    {
+        $tracker = app(TranslationTracker::class);
+        foreach ($added as $code) {
+            $left = $tracker->unfinished($code);
+            if ($left > 0) {
+                $name = collect($pack['languages'])->firstWhere('code', $code)['label'] ?? strtoupper($code);
+                abort(422, "{$name} cannot be shown on the public site yet: {$left} item(s) still need a translation or a check. "
+                    .'Finish them on the Translation status screen first.');
+            }
+        }
     }
 
     /**

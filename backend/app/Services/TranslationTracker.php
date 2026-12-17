@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ContentChange;
 use App\Support\ContentTypes;
 use App\Support\Locale;
 use Illuminate\Database\Eloquent\Model;
@@ -52,9 +53,18 @@ class TranslationTracker
         }
     }
 
-    public function report(): array
+    /** Every language added in the admin, public or not, so hidden languages can be finished first. */
+    public function report(?array $locales = null): array
     {
-        $locales = array_values(array_diff(Locale::publicCodes(), [Locale::default()]));
+        $locales ??= array_values(array_diff(Locale::codes(), [Locale::default()]));
+        $translator = app(AiTranslator::class);
+        $waiting = [];
+        ContentChange::query()->open()->where('type', 'translation')->get(['subject_type', 'subject_id', 'payload'])
+            ->each(function (ContentChange $change) use (&$waiting) {
+                foreach (array_keys($change->payload ?? []) as $code) {
+                    $waiting["{$change->subject_type}|{$change->subject_id}|{$code}"] = true;
+                }
+            });
         $states = DB::table('translation_states')->get()
             ->keyBy(fn ($row) => "{$row->subject_type}|{$row->subject_id}|{$row->locale}");
         $items = [];
@@ -67,7 +77,18 @@ class TranslationTracker
                     continue;
                 }
                 $status = [];
+                $review = [];
+                $hasText = $translator->hasText($type, $record);
                 foreach ($locales as $locale) {
+                    if (isset($waiting["{$type}|{$id}|{$locale}"])) {
+                        $review[] = $locale;
+                    }
+                    if (! $hasText) {
+                        $status[$locale] = 'ok';
+                        $totals[$locale]['ok']++;
+
+                        continue;
+                    }
                     $pack = $record->translations[$locale] ?? null;
                     $state = $states["{$type}|{$id}|{$locale}"] ?? null;
                     $status[$locale] = ! $this->filled($pack) ? 'missing'
@@ -75,11 +96,28 @@ class TranslationTracker
                             ? 'outdated' : 'ok');
                     $totals[$locale][$status[$locale]]++;
                 }
-                $items[] = ['type' => $type, 'id' => $id, 'label' => ContentTypes::label($record), 'status' => $status];
+                $items[] = [
+                    'type' => $type, 'id' => $id, 'label' => ContentTypes::label($record),
+                    'status' => $status, 'waiting' => $review,
+                ];
             }
         }
 
-        return ['defaultLocale' => Locale::default(), 'locales' => $locales, 'totals' => $totals, 'items' => $items];
+        return [
+            'defaultLocale' => Locale::default(),
+            'locales' => $locales,
+            'public' => array_values(array_intersect($locales, Locale::publicCodes())),
+            'totals' => $totals,
+            'items' => $items,
+        ];
+    }
+
+    /** Items still missing or out of date in one language. */
+    public function unfinished(string $locale): int
+    {
+        $total = $this->report([$locale])['totals'][$locale] ?? ['missing' => 0, 'outdated' => 0];
+
+        return $total['missing'] + $total['outdated'];
     }
 
     private function store(array $key, string $hash): void

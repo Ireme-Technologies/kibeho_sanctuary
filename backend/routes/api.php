@@ -128,6 +128,9 @@ Route::middleware(['auth:sanctum', 'super_admin', 'workflow'])->group(function (
     Route::post('/content-changes/{contentChange}/restore', [ContentChangeController::class, 'restore']);
     Route::get('/translation-status', [ContentChangeController::class, 'translations']);
     Route::post('/translation-status/confirm', [ContentChangeController::class, 'confirmTranslation']);
+    Route::post('/translation-status/ai-draft', [ContentChangeController::class, 'aiDraft'])->middleware('throttle:60,1');
+    Route::get('/translation-glossary', [ContentChangeController::class, 'glossary']);
+    Route::put('/translation-glossary', [ContentChangeController::class, 'saveGlossary']);
     Route::get('/form-routing', [SystemController::class, 'routing']);
     Route::put('/form-routing', [SystemController::class, 'updateRouting']);
 

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContentChange;
+use App\Models\Setting;
+use App\Services\AiTranslator;
 use App\Services\EditorialService;
 use App\Services\TranslationTracker;
 use App\Support\ContentTypes;
@@ -127,6 +129,50 @@ class ContentChangeController extends Controller
         $tracker->confirm($record, $data['locale']);
 
         return response()->json(['message' => 'Marked as up to date.']);
+    }
+
+    /**
+     * Ask Claude for a translation draft. It waits in the review queue like a
+     * translator's work: nothing reaches visitors until a publisher approves it.
+     */
+    public function aiDraft(Request $request, AiTranslator $translator)
+    {
+        $data = $request->validate([
+            'type' => ['required', 'string'], 'id' => ['required', 'string'],
+            'locale' => ['required', 'string', 'regex:'.Locale::CODE_PATTERN],
+        ]);
+        $user = $request->user();
+        abort_unless($user->canPublish() || in_array($data['locale'], $user->locales ?? [], true), 403, 'This is not one of your languages.');
+        abort_unless(in_array($data['locale'], Locale::codes(), true) && $data['locale'] !== Locale::default(), 422,
+            'Choose one of the site\'s other languages.');
+        abort_unless(AiTranslator::supports($data['type']), 422, 'This kind of item cannot be translated here.');
+        $record = ContentTypes::find($data['type'], $data['id']);
+        abort_unless($record, 404);
+
+        @set_time_limit(300);
+        $pack = $translator->draft($data['type'], $record, $data['locale']);
+
+        $change = $this->editorial->submit($user, 'translation', [
+            'subject_type' => $data['type'], 'subject_id' => ContentTypes::id($data['type'], $record),
+            'payload' => [$data['locale'] => $pack],
+        ], $record);
+        $change->update(['author_name' => $user->actorName().' (AI draft)']);
+
+        return response()->json(['message' => 'Draft ready for review.', 'change' => $change->id], 201);
+    }
+
+    public function glossary()
+    {
+        return response()->json(['text' => AiTranslator::glossary(), 'configured' => AiTranslator::configured()]);
+    }
+
+    public function saveGlossary(Request $request)
+    {
+        $this->publisherOnly($request);
+        $data = $request->validate(['text' => ['nullable', 'string', 'max:20000']]);
+        Setting::updateOrCreate(['key' => 'translation_glossary'], ['value' => ['text' => (string) ($data['text'] ?? '')]]);
+
+        return $this->glossary();
     }
 
     private function publisherOnly(Request $request): void
