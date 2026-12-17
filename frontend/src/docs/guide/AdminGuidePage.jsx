@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import lazyWithReload from '@utils/lazyWithReload'
+import { Suspense } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import styles from '../DocsLayout.module.css'
 import { DocsToolbar, DocsCrossNav } from '../DocsChrome'
@@ -12,22 +13,22 @@ import {
 } from './guideNav'
 
 const CHAPTER_PAGES = {
-  StartHere: lazy(() => import('./sections/StartHere')),
-  Audit: lazy(() => import('./sections/Audit')),
-  SignIn: lazy(() => import('./sections/SignIn')),
-  Settings: lazy(() => import('./sections/Settings')),
-  Offerings: lazy(() => import('./sections/Offerings')),
-  Languages: lazy(() => import('./sections/Languages')),
-  MenusMedia: lazy(() => import('./sections/MenusMedia')),
-  PagesNews: lazy(() => import('./sections/PagesNews')),
-  Directories: lazy(() => import('./sections/Directories')),
-  Translations: lazy(() => import('./sections/Translations')),
-  EnquiriesUsers: lazy(() => import('./sections/EnquiriesUsers')),
-  Backup: lazy(() => import('./sections/Backup')),
-  Sitemap: lazy(() => import('./sections/Sitemap')),
-  ContentTypes: lazy(() => import('./sections/ContentTypes')),
-  Checklist: lazy(() => import('./sections/Checklist')),
-  Future: lazy(() => import('./sections/Future')),
+  StartHere: lazyWithReload(() => import('./sections/StartHere')),
+  Audit: lazyWithReload(() => import('./sections/Audit')),
+  SignIn: lazyWithReload(() => import('./sections/SignIn')),
+  Settings: lazyWithReload(() => import('./sections/Settings')),
+  Offerings: lazyWithReload(() => import('./sections/Offerings')),
+  Languages: lazyWithReload(() => import('./sections/Languages')),
+  MenusMedia: lazyWithReload(() => import('./sections/MenusMedia')),
+  PagesNews: lazyWithReload(() => import('./sections/PagesNews')),
+  Directories: lazyWithReload(() => import('./sections/Directories')),
+  Translations: lazyWithReload(() => import('./sections/Translations')),
+  EnquiriesUsers: lazyWithReload(() => import('./sections/EnquiriesUsers')),
+  Backup: lazyWithReload(() => import('./sections/Backup')),
+  Sitemap: lazyWithReload(() => import('./sections/Sitemap')),
+  ContentTypes: lazyWithReload(() => import('./sections/ContentTypes')),
+  Checklist: lazyWithReload(() => import('./sections/Checklist')),
+  Future: lazyWithReload(() => import('./sections/Future')),
 }
 
 function GuideSidebar({ activeSlug }) {

@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import lazyWithReload from '@utils/lazyWithReload'
+import { Suspense } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import styles from '../DocsLayout.module.css'
 import { DocsToolbar, DocsCrossNav } from '../DocsChrome'
@@ -6,15 +7,15 @@ import PageLoader from '../../components/ui/PageLoader'
 import { TECH_CHAPTERS, TECH_BASE, findTechChapter, techPath } from './techNav'
 
 const CHAPTER_PAGES = {
-  Overview: lazy(() => import('./sections/Overview')),
-  Hosting: lazy(() => import('./sections/Hosting')),
-  Access: lazy(() => import('./sections/Access')),
-  Database: lazy(() => import('./sections/Database')),
-  Email: lazy(() => import('./sections/Email')),
-  Messaging: lazy(() => import('./sections/Messaging')),
-  Admin: lazy(() => import('./sections/Admin')),
-  Backups: lazy(() => import('./sections/Backups')),
-  Checklist: lazy(() => import('./sections/Checklist')),
+  Overview: lazyWithReload(() => import('./sections/Overview')),
+  Hosting: lazyWithReload(() => import('./sections/Hosting')),
+  Access: lazyWithReload(() => import('./sections/Access')),
+  Database: lazyWithReload(() => import('./sections/Database')),
+  Email: lazyWithReload(() => import('./sections/Email')),
+  Messaging: lazyWithReload(() => import('./sections/Messaging')),
+  Admin: lazyWithReload(() => import('./sections/Admin')),
+  Backups: lazyWithReload(() => import('./sections/Backups')),
+  Checklist: lazyWithReload(() => import('./sections/Checklist')),
 }
 
 function TechSidebar({ activeSlug }) {
