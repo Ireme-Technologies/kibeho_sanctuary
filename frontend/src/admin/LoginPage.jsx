@@ -5,6 +5,8 @@ import { forgotPassword, resetPassword } from '@api/cms'
 import { useAuth } from '@context/AuthContext'
 import { useContent } from '@context/ContentContext'
 import styles from './admin.module.css'
+import AdminLanguageSwitch from './i18n/AdminLanguageSwitch'
+import { useAdminLanguage, useAdminTranslation } from './i18n/adminLanguage'
 
 function PasswordInput({ id, value, onChange, show, onToggle, required = true, minLength }) {
   return (
@@ -74,6 +76,8 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false)
+  const [adminLanguage, setAdminLanguage] = useAdminLanguage()
+  useAdminTranslation(adminLanguage)
 
   if (!loading && user) return <Navigate to="/admin" replace />
 
@@ -158,6 +162,8 @@ export default function LoginPage() {
         <LoginBrandPanel company={company} />
 
         <div className={styles.loginCard}>
+          <AdminLanguageSwitch value={adminLanguage} onChange={setAdminLanguage}
+            style={{ alignSelf: 'flex-end', fontSize: '.85rem', marginBottom: '.5rem' }} />
           <div className={styles.loginCardMobileBrand}>
             <img
               src={company?.logo || '/images/logo/logo-transparent.png'}

@@ -5,6 +5,8 @@ import { api } from '@api/client'
 import { useAuth } from '@context/AuthContext'
 import { useContent } from '@context/ContentContext'
 import styles from './admin.module.css'
+import AdminLanguageSwitch from './i18n/AdminLanguageSwitch'
+import { useAdminLanguage, useAdminTranslation } from './i18n/adminLanguage'
 
 function getInitials(name = '', email = '') {
   const source = (name || email || 'A').trim()
@@ -59,6 +61,8 @@ function canOpen(user, to) {
 export default function AdminLayout() {
   const { user, logout } = useAuth()
   const { company } = useContent()
+  const [adminLanguage, setAdminLanguage] = useAdminLanguage()
+  useAdminTranslation(adminLanguage)
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
@@ -193,6 +197,7 @@ export default function AdminLayout() {
                 {staff.map((row) => <option key={row.id} value={row.id}>{row.name} · {ROLE_LABELS[row.role] || row.role}</option>)}
               </select>
             ) : null}
+            <AdminLanguageSwitch value={adminLanguage} onChange={setAdminLanguage} className={styles.viewSiteLink} />
             <a
               href="/docs/sitemap-and-admin-guide"
               className={styles.viewSiteLink}

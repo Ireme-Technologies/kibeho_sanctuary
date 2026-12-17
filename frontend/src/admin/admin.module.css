@@ -138,7 +138,7 @@
 }
 
 .appHeaderLeft {
-  min-width: 0;
+  min-width: 11rem;
 }
 
 .appHeaderEyebrow {
@@ -158,12 +158,15 @@
 
 .appHeaderRight {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.75rem;
 }
 
 .viewSiteLink {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 0.35rem;
   padding: 0.5rem 0.8rem;

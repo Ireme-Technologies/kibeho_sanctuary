@@ -356,7 +356,8 @@ export default function TranslationsAdminPage() {
                 <th style={{ width: canDeleteKeys ? 150 : 110 }} />
               </tr>
             </thead>
-            <tbody>
+            {/* Website text being translated: never swap it for the admin's own language. */}
+            <tbody data-no-translate>
               {keys.map((key) => {
                 const row = dictionary[key] || {}
                 const fallback =

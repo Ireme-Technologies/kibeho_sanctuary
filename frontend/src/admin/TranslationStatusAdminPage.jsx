@@ -156,7 +156,7 @@ export default function TranslationStatusAdminPage() {
               return (
                 <button key={code} type="button" aria-pressed={locale === code}
                   className={`${styles.btn} ${locale === code ? '' : styles.btnSecondary}`} onClick={() => setLocale(code)}>
-                  {name(code)}: {t.ok} of {all}{isPublic(code) ? '' : ' (hidden)'}
+                  {`${name(code)}: ${t.ok} of ${all}${isPublic(code) ? '' : ' (hidden)'}`}
                 </button>
               )
             })}
