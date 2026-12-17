@@ -254,6 +254,7 @@ export const fetchPastoralTeamMember = (slug, params = {}) =>
   api(withQuery(`/api/pastoral-team/${slug}`, params))
 export const createPastoralTeamMember = (body) => api('/api/pastoral-team', { method: 'POST', body })
 export const updatePastoralTeamMember = (id, body) => api(`/api/pastoral-team/${id}`, { method: 'PUT', body })
+export const reorderPastoralTeam = (ids) => api('/api/pastoral-team/reorder', { method: 'PUT', body: { ids } })
 export const deletePastoralTeamMember = (id) => api(`/api/pastoral-team/${id}`, { method: 'DELETE' })
 
 export const fetchCommunities = (params = {}) => api(withQuery('/api/communities', params))

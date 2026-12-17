@@ -12,6 +12,7 @@ import { cardExcerpt } from '@utils/text'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
 import LocalizedLink from '@components/LocalizedLink'
 import RichText from '@components/ui/RichText'
+import TeamPhoto from '@components/shrine/TeamPhoto'
 import styles from './WelcomePage.module.css'
 
 const VALUE_ICONS = [Sparkles, Heart, Church, Leaf]
@@ -172,13 +173,7 @@ export default function WelcomePage() {
                   to={member.path || `${TEAM_PAGE_PATH}/${member.slug}`}
                   className={styles.teamCard}
                 >
-                  <div className={styles.teamPhoto}>
-                    <img
-                      src={member.photo || member.coverImage || defaultHeaderImage}
-                      alt=""
-                      loading="lazy"
-                    />
-                  </div>
+                  <TeamPhoto src={member.photo || member.coverImage || defaultHeaderImage} />
                   <div className={styles.teamBody}>
                     {member.role ? <p className={styles.teamRole}>{member.role}</p> : null}
                     <h3>{member.name}</h3>

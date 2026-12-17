@@ -8,7 +8,14 @@ function formatKb(bytes) {
   return `${Math.round(bytes / 1024)}KB`
 }
 
-export default function ImageField({ label, value, onChange, folder = 'uploads', hidePreview = false }) {
+export default function ImageField({
+  label,
+  value,
+  onChange,
+  folder = 'uploads',
+  hidePreview = false,
+  hint = 'Upload landscape images only.',
+}) {
   const [library, setLibrary] = useState([])
   const [openLibrary, setOpenLibrary] = useState(false)
   const [error, setError] = useState('')
@@ -54,7 +61,7 @@ export default function ImageField({ label, value, onChange, folder = 'uploads',
   return (
     <div className={styles.field}>
       <label>{label}</label>
-      <p className={styles.muted}>Upload landscape images only.</p>
+      {hint ? <p className={styles.muted}>{hint}</p> : null}
       {!hidePreview && value ? (
         <div className={styles.imagePreview}>
           <img src={value} alt="" />

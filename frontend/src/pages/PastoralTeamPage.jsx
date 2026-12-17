@@ -8,6 +8,7 @@ import RichText from '@components/ui/RichText'
 import { cardExcerpt } from '@utils/text'
 import { resolveSectionContent } from '@data/pages/mergePageContent'
 import { heroBackgroundStyle } from '@utils/heroBackground'
+import TeamPhoto from '@components/shrine/TeamPhoto'
 import styles from './CatalogPage.module.css'
 
 export default function PastoralTeamPage() {
@@ -40,12 +41,10 @@ export default function PastoralTeamPage() {
           <p className={styles.empty}>Team members will appear here once published.</p>
         ) : null}
 
-        <div className={styles.grid}>
+        <div className={`${styles.grid} ${styles.teamGrid}`}>
           {items.map((item) => (
-            <Link key={item.id} to={item.path || `/shrine/pastoral-team/${item.slug}`} className={styles.card}>
-              <div className={styles.cardMedia}>
-                <img src={item.photo || item.coverImage || defaultHeaderImage} alt="" />
-              </div>
+            <Link key={item.id} to={item.path || `/shrine/pastoral-team/${item.slug}`} className={`${styles.card} ${styles.teamCard}`}>
+              <TeamPhoto src={item.photo || item.coverImage || defaultHeaderImage} />
               <div className={styles.cardBody}>
                 {item.role ? <p className={styles.meta}>{item.role}</p> : null}
                 <h2>{item.name}</h2>

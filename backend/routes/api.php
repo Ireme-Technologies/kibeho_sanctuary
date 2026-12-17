@@ -176,6 +176,7 @@ Route::middleware(['auth:sanctum', 'super_admin', 'workflow'])->group(function (
     Route::put('/sacred-places/{sacredPlace}', [SacredPlaceController::class, 'update']);
     Route::delete('/sacred-places/{sacredPlace}', [SacredPlaceController::class, 'destroy']);
 
+    Route::put('/pastoral-team/reorder', [PastoralTeamController::class, 'reorder']);
     Route::post('/pastoral-team', [PastoralTeamController::class, 'store']);
     Route::put('/pastoral-team/{pastoralTeamMember}', [PastoralTeamController::class, 'update']);
     Route::delete('/pastoral-team/{pastoralTeamMember}', [PastoralTeamController::class, 'destroy']);
