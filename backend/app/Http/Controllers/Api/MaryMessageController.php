@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\MaryMessage;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class MaryMessageController extends Controller
 {
@@ -15,7 +15,7 @@ class MaryMessageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = MaryMessage::query()->orderBy('sort_order')->orderBy('number')->orderBy('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 
@@ -29,7 +29,7 @@ class MaryMessageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = MaryMessage::query()->where('id', $maryMessage);
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

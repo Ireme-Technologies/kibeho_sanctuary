@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\ShrineProject;
 use App\Support\Locale;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class ShrineProjectController extends Controller
         $locale = Locale::fromRequest($request);
         $query = ShrineProject::query()->orderBy('sort_order')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 
@@ -34,7 +35,7 @@ class ShrineProjectController extends Controller
         $locale = Locale::fromRequest($request);
         $query = ShrineProject::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

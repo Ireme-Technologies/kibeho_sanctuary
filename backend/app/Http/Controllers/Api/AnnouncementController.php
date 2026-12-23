@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\Announcement;
 use App\Services\PosterReader;
 use App\Support\Locale;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class AnnouncementController extends Controller
@@ -80,7 +80,7 @@ class AnnouncementController extends Controller
     /** Visitors see published items whose date has come; staff see everything. */
     private function onlyPublic(Builder $query): void
     {
-        if (Auth::guard('web')->user()?->isStaff()) {
+        if (Visibility::seesDrafts()) {
             return;
         }
         $query->where('is_published', true)

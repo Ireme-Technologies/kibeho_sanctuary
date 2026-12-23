@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\PilgrimageService;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class PilgrimageServiceController extends Controller
@@ -16,7 +16,7 @@ class PilgrimageServiceController extends Controller
         $locale = Locale::fromRequest($request);
         $query = PilgrimageService::query()->orderBy('sort_order')->orderBy('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 
@@ -30,7 +30,7 @@ class PilgrimageServiceController extends Controller
         $locale = Locale::fromRequest($request);
         $query = PilgrimageService::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

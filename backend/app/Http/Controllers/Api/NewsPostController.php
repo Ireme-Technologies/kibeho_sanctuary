@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\NewsPost;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class NewsPostController extends Controller
@@ -16,7 +16,7 @@ class NewsPostController extends Controller
         $locale = Locale::fromRequest($request);
         $query = NewsPost::query()->orderByDesc('published_at')->orderByDesc('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 
@@ -38,7 +38,7 @@ class NewsPostController extends Controller
         $locale = Locale::fromRequest($request);
         $query = NewsPost::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

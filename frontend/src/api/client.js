@@ -54,6 +54,11 @@ export async function api(path, options = {}) {
   const actAs = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('kibeho.actAs') : null
   if (actAs && path.startsWith('/api/')) headers['X-Act-As'] = actAs
 
+  // Admin screens list unpublished items too; public pages always show what visitors see.
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
+    headers['X-Admin-View'] = '1'
+  }
+
   const xsrf = getCookie('XSRF-TOKEN')
   if (xsrf) headers['X-XSRF-TOKEN'] = xsrf
 

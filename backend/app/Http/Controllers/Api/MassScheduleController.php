@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\MassSchedule;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class MassScheduleController extends Controller
@@ -16,7 +16,7 @@ class MassScheduleController extends Controller
         $locale = Locale::fromRequest($request);
         $query = MassSchedule::query()->orderBy('sort_order')->orderBy('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

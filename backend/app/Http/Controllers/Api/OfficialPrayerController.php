@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\OfficialPrayer;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class OfficialPrayerController extends Controller
 {
@@ -15,7 +15,7 @@ class OfficialPrayerController extends Controller
         $locale = Locale::fromRequest($request);
         $query = OfficialPrayer::query()->orderBy('sort_order')->orderBy('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

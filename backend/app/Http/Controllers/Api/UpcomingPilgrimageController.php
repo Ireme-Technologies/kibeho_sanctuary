@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Support\Visibility;
 use App\Models\UpcomingPilgrimage;
 use App\Support\Locale;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -18,7 +18,7 @@ class UpcomingPilgrimageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = UpcomingPilgrimage::query()->orderBy('sort_order')->orderBy('starts_on')->orderBy('id');
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 
@@ -36,7 +36,7 @@ class UpcomingPilgrimageController extends Controller
         $locale = Locale::fromRequest($request);
         $query = UpcomingPilgrimage::query()->where('slug', $slug);
 
-        if (! Auth::guard('web')->user()?->isStaff()) {
+        if (! Visibility::seesDrafts()) {
             $query->where('is_published', true);
         }
 

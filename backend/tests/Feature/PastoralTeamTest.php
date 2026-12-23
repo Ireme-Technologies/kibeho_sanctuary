@@ -35,7 +35,7 @@ class PastoralTeamTest extends TestCase
         $this->putJson("/api/pastoral-team/{$b['id']}", ['is_published' => false])->assertOk()->assertJsonPath('isPublished', false);
 
         $this->putJson('/api/pastoral-team/reorder', ['ids' => [$b['id'], $a['id']]])->assertOk();
-        $this->assertSame([$b['id'], $a['id']], collect($this->getJson('/api/pastoral-team')->json())->pluck('id')->all());
+        $this->assertSame([$b['id'], $a['id']], collect($this->getJson('/api/pastoral-team', ['X-Admin-View' => '1'])->json())->pluck('id')->all());
 
         $this->deleteJson("/api/pastoral-team/{$b['id']}")->assertOk();
         $this->assertDatabaseMissing('pastoral_team_members', ['id' => $b['id']]);
