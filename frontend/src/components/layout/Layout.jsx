@@ -8,8 +8,10 @@ import { sectionKeyForPath } from '@data/pages/registry'
 import { cmsKeyForPath, parseLocalizedPathname, stripLocale, remapPathForLocale } from '@i18n/localizedPath'
 import { applyLanguageAlternates, applyPageSeo, DEFAULT_SEO, stripHtml } from '@utils/seo'
 import { bindScrollRise } from '@utils/scrollRise'
+import { visitSource } from '@utils/track'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import PreviewNotice from './PreviewNotice'
 import OtherCelebrations from './OtherCelebrations'
 import styles from './Layout.module.css'
 
@@ -17,6 +19,10 @@ const PUBLIC_SEO = {
   '/news': {
     title: 'News',
     description: 'News, events, Rector and Bishop messages, and press from the Shrine of Our Lady of Kibeho.',
+  },
+  '/announcements': {
+    title: 'Announcements',
+    description: 'Official notices and programmes from the Shrine of Our Lady of Kibeho.',
   },
   '/gallery': {
     title: 'Photos',
@@ -44,6 +50,11 @@ export default function Layout({ hasHero = false }) {
   const { t, locale, locales, defaultLocale } = useLocale()
   const pathOnly = stripLocale(pathname)
   const isEventPage = /^\/pilgrimages\/[^/]+$/.test(pathOnly)
+
+  // Note where the visitor came from (a WhatsApp link, Facebook, search) before they move on.
+  useEffect(() => {
+    visitSource()
+  }, [])
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
@@ -95,6 +106,7 @@ export default function Layout({ hasHero = false }) {
       </main>
       {isEventPage ? <OtherCelebrations /> : null}
       <Footer />
+      <PreviewNotice />
     </div>
   )
 }

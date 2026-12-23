@@ -12,6 +12,7 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        // Counting a view or a download changes nothing a visitor owns.
+        'api/track',
     ];
 }

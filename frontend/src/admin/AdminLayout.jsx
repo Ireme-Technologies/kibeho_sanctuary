@@ -50,6 +50,7 @@ function canOpen(user, to) {
   const role = accessRole(user)
   if (role === 'super_admin' || !screen) return true
   if (ADMIN_ONLY.includes(screen)) return false
+  if (screen === 'statistics') return role !== 'translator'
   if (role === 'pilgrim_office') return PILGRIM.includes(screen)
   if (role === 'media_manager') return MEDIA.includes(screen)
   if (PILGRIM.includes(screen)) return role === 'publisher'
@@ -68,6 +69,7 @@ export default function AdminLayout() {
   const menuRef = useRef(null)
   const { pathname } = useLocation()
   const [reviewCount, setReviewCount] = useState(0)
+  const [ownWaiting, setOwnWaiting] = useState(0)
   const reviews = ['super_admin', 'publisher', 'editor', 'translator'].includes(accessRole(user))
   const acting = Boolean(user?.acting_admin_name)
   const [staff, setStaff] = useState([])
@@ -86,15 +88,30 @@ export default function AdminLayout() {
 
   useEffect(() => {
     if (!reviews) return undefined
-    const load = () => api('/api/content-changes/count').then((data) => setReviewCount(data.count || 0)).catch(() => {})
+    const load = () =>
+      api('/api/content-changes/count')
+        .then((data) => {
+          setReviewCount(data.count || 0)
+          setOwnWaiting(data.waiting || 0)
+        })
+        .catch(() => {})
     load()
     window.addEventListener('cms:review-changed', load)
-    return () => window.removeEventListener('cms:review-changed', load)
+    window.addEventListener('focus', load)
+    return () => {
+      window.removeEventListener('cms:review-changed', load)
+      window.removeEventListener('focus', load)
+    }
   }, [reviews, pathname])
+  const waitingCount = user?.can_publish ? reviewCount : ownWaiting
+  const waitingText = user?.can_publish
+    ? `Waiting for your approval: ${waitingCount}. Visitors cannot see these changes yet.`
+    : `Your changes not public yet: ${waitingCount}. Only you see them on the site until a publisher approves them.`
   const logoSrc = company?.logo || '/images/logo/logo-transparent.png'
 
   const links = [
     { to: '/admin', label: 'Dashboard', end: true },
+    { to: '/admin/statistics', label: 'Statistics' },
     { to: '/admin/review', label: `${user?.can_publish ? 'Review & publish' : 'My changes'}${reviewCount ? ` (${reviewCount})` : ''}` },
     { to: '/admin/translation-status', label: 'Translation status' },
     { to: '/admin/menus', label: 'Site menus' },
@@ -102,6 +119,7 @@ export default function AdminLayout() {
     { to: '/admin/sections', label: 'Site pages' },
     { to: '/admin/home-hero', label: 'Home hero' },
     { to: '/admin/translations', label: 'Translations' },
+    { to: '/admin/announcements', label: 'Announcements' },
     { to: '/admin/blog', label: 'Articles / News' },
     { to: '/admin/upcoming-pilgrimages', label: 'Annual celebrations' },
     { to: '/admin/event-registrations', label: 'Event registrations' },
@@ -271,6 +289,12 @@ export default function AdminLayout() {
               <strong>You are working as {user.name} ({roleLabel(user)}).</strong>{' '}
               You see and can do only what they can. Changes are recorded as “{user.name} (by {user.acting_admin_name})”.{' '}
               <button type="button" className={styles.btn} onClick={() => switchTo(null)}>Back to my account</button>
+            </div>
+          ) : null}
+          {reviews && waitingCount > 0 && pathname !== '/admin/review' ? (
+            <div className={styles.card} role="status" style={{ marginBottom: '1rem', borderLeft: '4px solid #b7791f' }}>
+              <p style={{ margin: '0 0 0.75rem' }}><strong>{waitingText}</strong></p>
+              <Link to="/admin/review" className={styles.btn}>{user?.can_publish ? 'Review & publish' : 'My changes'}</Link>
             </div>
           ) : null}
           <Outlet />

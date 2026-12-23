@@ -29,6 +29,8 @@ class EnsureSuperAdmin
         return match (true) {
             in_array($area, ['users', 'settings', 'backup', 'form-routing'], true) => ['super_admin'],
             $area === 'i18n' => ['super_admin', 'publisher'],
+            $area === 'ai' => ['super_admin', 'publisher', 'editor'],
+            $area === 'statistics' => ['super_admin', 'publisher', 'editor', 'media_manager', 'pilgrim_office'],
             $area === 'cms-audit' => ['super_admin', 'publisher', 'editor', 'translator', 'media_manager'],
             in_array($area, ['contact-messages', 'pilgrim-enquiries', 'accommodation-reservations'], true)
                 => ['super_admin', 'publisher', 'pilgrim_office'],

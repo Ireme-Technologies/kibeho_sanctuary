@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '@utils/track'
 import { ExternalLink } from 'lucide-react'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
@@ -54,6 +55,7 @@ export default function BooksPage() {
                 {item.purchaseUrl ? (
                   <a
                     href={item.purchaseUrl}
+                    onClick={() => track('spiritual-books', item.id, /\.pdf($|\?)/i.test(item.purchaseUrl) ? 'download' : 'view')}
                     className={styles.cta}
                     target="_blank"
                     rel="noopener noreferrer"

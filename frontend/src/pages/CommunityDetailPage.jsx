@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useTrackView } from '@utils/track'
+import ShareButtons from '@components/share/ShareButtons'
 import { useLocale } from '@context/LocaleContext'
 import { fetchCommunity } from '@api/cms'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
@@ -15,6 +17,7 @@ export default function CommunityDetailPage() {
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  useTrackView('communities', item?.id)
 
   useEffect(() => {
     setLoading(true)
@@ -51,6 +54,7 @@ export default function CommunityDetailPage() {
       gallery={gallery}
     >
       <ContentLocaleNotice translations={item.translations} />
+      <ShareButtons type="communities" item={item} title={item.name || item.title} compact />
       {item.description ? <RichText html={item.description} /> : null}
     </ItemProfile>
   )

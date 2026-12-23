@@ -51,7 +51,11 @@ class ContentChangeController extends Controller
             ? $query->where('status', 'pending')
             : $query->where('status', 'returned')->where('user_id', $request->user()->id);
 
-        return response()->json(['count' => $query->count()]);
+        return response()->json([
+            'count' => $query->count(),
+            // The person's own edits that visitors cannot see yet.
+            'waiting' => ContentChange::query()->open()->where('user_id', $request->user()->id)->count(),
+        ]);
     }
 
     public function approve(Request $request, ContentChange $contentChange)

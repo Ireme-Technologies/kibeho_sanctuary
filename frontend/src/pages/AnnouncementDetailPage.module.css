@@ -1,0 +1,107 @@
+.section {
+  padding: 2.5rem 0 4.5rem;
+}
+
+.narrow {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 52rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  color: var(--color-navy, #1a365d);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.gone {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--color-off-white, #efe6d5);
+}
+
+.head {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--color-gray-text-light, #7d7660);
+  font-size: 0.92rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-navy, #1a365d);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.summary {
+  color: var(--color-gray-text, #5e5a48);
+  font-size: 1.08rem;
+}
+
+/* The whole poster is shown, never cropped. */
+.poster {
+  margin: 0;
+}
+
+.posterBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--color-sand-line, #d8c7a8);
+  border-radius: 8px;
+  background: #fff;
+  cursor: zoom-in;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(18, 40, 71, 0.08);
+}
+
+.posterBtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zoomHint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(18, 40, 71, 0.85);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.document {
+  margin: 0;
+}
+
+.text {
+  font-size: 1.05rem;
+}
+
+.foot {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-sand-line, #d8c7a8);
+}

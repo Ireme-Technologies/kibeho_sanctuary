@@ -11,6 +11,7 @@ class ContentTypes
     public const MAP = [
         'pages' => Models\PageSection::class,
         'news' => Models\NewsPost::class,
+        'announcements' => Models\Announcement::class,
         'upcoming-pilgrimages' => Models\UpcomingPilgrimage::class,
         'mass-schedules' => Models\MassSchedule::class,
         'sacred-places' => Models\SacredPlace::class,

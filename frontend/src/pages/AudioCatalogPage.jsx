@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { track } from '@utils/track'
 import { ExternalLink, Headphones } from 'lucide-react'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
@@ -70,7 +71,7 @@ export default function AudioCatalogPage({ type = 'audio' }) {
                 <h2>{item.title}</h2>
                 {cardExcerpt(item) ? <p className={styles.excerpt}>{cardExcerpt(item)}</p> : null}
                 {item.audioUrl ? (
-                  <a href={item.audioUrl} className={styles.cta} target="_blank" rel="noopener noreferrer">
+                  <a href={item.audioUrl} className={styles.cta} target="_blank" rel="noopener noreferrer" onClick={() => track('audio-items', item.id, 'play')}>
                     <Headphones size={14} /> Listen <ExternalLink size={14} />
                   </a>
                 ) : null}

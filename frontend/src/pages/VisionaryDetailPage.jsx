@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useTrackView } from '@utils/track'
+import ShareButtons from '@components/share/ShareButtons'
 import { fetchVisionaries, fetchVisionary } from '@api/cms'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
 import RichText from '@components/ui/RichText'
@@ -18,6 +20,7 @@ export default function VisionaryDetailPage() {
   const [siblings, setSiblings] = useState([])
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  useTrackView('visionaries', item?.id)
 
   useEffect(() => {
     let cancelled = false
@@ -104,6 +107,7 @@ export default function VisionaryDetailPage() {
         }
       >
         <ContentLocaleNotice translations={item.translations} />
+        <ShareButtons type="visionaries" item={item} title={item.name || item.title} compact />
         {item.isApproved === false ? (
           <p className={styles.approvalNote}>Not approved by the Church</p>
         ) : null}

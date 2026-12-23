@@ -30,6 +30,8 @@ import {
   commentFormFields,
 } from '@data/blog/BlogPostContent'
 import { formatLocaleDate } from '@utils/localeDate'
+import { useTrackView } from '@utils/track'
+import ShareButtons from '@components/share/ShareButtons'
 import styles from './BlogPostContent.module.css'
 
 const socialIcons = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, x: X }
@@ -169,6 +171,7 @@ export default function BlogPostContent() {
   const [lightboxIndex, setLightboxIndex] = useState(null)
   const currentIndex = blogPosts.findIndex((p) => p.slug === slug)
   const post = blogPosts[currentIndex]
+  useTrackView('news', post?.id)
 
   if (!post) {
     return (
@@ -194,16 +197,6 @@ export default function BlogPostContent() {
   const openImage = (src) => {
     const index = postImages.findIndex((item) => item.src === src)
     setLightboxIndex(index >= 0 ? index : 0)
-  }
-
-  const shareUrl =
-    typeof window !== 'undefined' ? encodeURIComponent(window.location.href) : ''
-  const shareText = encodeURIComponent(post.title)
-  const shareLinks = {
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
-    instagram: '#',
-    x: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
   }
 
   return (
@@ -252,24 +245,7 @@ export default function BlogPostContent() {
                 </span>
               ))}
             </div>
-            <div className={styles.share}>
-              <span className={styles.shareLabel}>{t('share')}:</span>
-              {Object.entries(shareLinks).map(([key, href]) => {
-                const Icon = socialIcons[key]
-                return (
-                  <a
-                    key={key}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Share on ${key}`}
-                    className={styles.shareIcon}
-                  >
-                    <Icon size={15} />
-                  </a>
-                )
-              })}
-            </div>
+            <ShareButtons type="news" item={post} title={post.title} compact />
           </div>
 
           {author && (

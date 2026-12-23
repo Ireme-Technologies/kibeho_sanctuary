@@ -14,6 +14,10 @@ const HomePage = lazyWithReload(() => import('@pages/HomePage'))
 const CmsPage = lazyWithReload(() => import('@pages/CmsPage'))
 const BlogPage = lazyWithReload(() => import('@pages/BlogPage'))
 const BlogPostPage = lazyWithReload(() => import('@pages/BlogPostPage'))
+const AnnouncementsPage = lazyWithReload(() => import('@pages/AnnouncementsPage'))
+const AnnouncementDetailPage = lazyWithReload(() => import('@pages/AnnouncementDetailPage'))
+const AnnouncementsAdminPage = lazyWithReload(() => import('@admin/AnnouncementsAdminPage'))
+const StatisticsAdminPage = lazyWithReload(() => import('@admin/StatisticsAdminPage'))
 const ContactPage = lazyWithReload(() => import('@pages/ContactPage'))
 const GalleryPage = lazyWithReload(() => import('@pages/GalleryPage'))
 const NotFoundPage = lazyWithReload(() => import('@pages/NotFoundPage'))
@@ -147,6 +151,27 @@ function RedirectActivitySlug() {
   return <LocalizedNavigate to={ACTIVITY_REDIRECTS[slug] || '/shrine'} />
 }
 
+/** A shared link (/s/type/slug) that reached the app instead of the server: go to the page. */
+const SHARED_PATHS = {
+  announcements: '/announcements/',
+  news: '/news/',
+  'upcoming-pilgrimages': '/pilgrimages/',
+  'shrine-projects': '/support/projects/',
+  'pastoral-team': '/shrine/pastoral-team/',
+  communities: '/shrine/communities/',
+  visionaries: '/shrine/visionaries/',
+}
+
+function SharedLinkRedirect() {
+  const { type, slug } = useParams()
+  const { search } = useLocation()
+  const params = new URLSearchParams(search)
+  const via = params.get('via') || 'shared'
+  const locale = params.get('l') || 'en'
+  const prefix = SHARED_PATHS[type]
+  return <Navigate to={prefix ? `/${locale}${prefix}${slug}?s=${via}` : `/${locale}`} replace />
+}
+
 function HomeLocaleRedirect() {
   const { locale, defaultLocale, ready, publicLocales } = useLocale()
   if (!ready) return null
@@ -199,6 +224,8 @@ const localizedChildren = [
   { path: 'hotels', element: <LocalizedNavigate to="/pilgrimage/accommodation" /> },
   { path: 'hotels/:slug', element: <RedirectHotelSlug /> },
   { path: 'faq', element: <LocalizedNavigate to="/shrine/faq" /> },
+  { path: 'announcements', element: <Wrap Component={AnnouncementsPage} /> },
+  { path: 'announcements/:slug', element: <Wrap Component={AnnouncementDetailPage} /> },
   { path: 'news', element: <Wrap Component={BlogPage} /> },
   { path: 'news/videos', element: <Wrap Component={VideosPage} /> },
   { path: 'news/:slug', element: <Wrap Component={BlogPostPage} /> },
@@ -293,6 +320,8 @@ const router = createBrowserRouter([
       { path: 'home-hero', element: <Wrap Component={HomeHeroAdminPage} /> },
       { path: 'translations', element: <Wrap Component={TranslationsAdminPage} /> },
       { path: 'blog', element: <Wrap Component={BlogAdminPage} /> },
+      { path: 'announcements', element: <Wrap Component={AnnouncementsAdminPage} /> },
+      { path: 'statistics', element: <Wrap Component={StatisticsAdminPage} /> },
       { path: 'upcoming-pilgrimages', element: <Wrap Component={UpcomingPilgrimagesAdminPage} /> },
       { path: 'upcoming-pilgrimages/:id/updates', element: <Wrap Component={EventUpdatesAdminPage} /> },
       { path: 'upcoming-pilgrimages/:id/registrations', element: <Wrap Component={EventRegistrationsAdminPage} /> },
@@ -334,6 +363,10 @@ const router = createBrowserRouter([
     element: <HomeLocaleRedirect />,
   },
   {
+    path: '/s/:type/:slug',
+    element: <SharedLinkRedirect />,
+  },
+  {
     path: '/:locale',
     element: <LocaleAwareLayout />,
     children: localizedChildren,
@@ -342,11 +375,6 @@ const router = createBrowserRouter([
     path: '*',
     element: <RedirectToLocalized />,
   },
-], {
-  future: {
-    v7_startTransition: true,
-    v7_relativeSplatPath: true,
-  },
-})
+])
 
 export default router

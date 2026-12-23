@@ -23,6 +23,7 @@ class AiTranslator
     /** Text fields per content type (same lists as the admin edit screens). */
     public const FIELDS = [
         'news' => ['title', 'excerpt', 'body'],
+        'announcements' => ['title', 'summary', 'body', 'category'],
         'upcoming-pilgrimages' => ['title', 'meta', 'short_description', 'description', 'location'],
         'mass-schedules' => ['day_label', 'title', 'notes'],
         'sacred-places' => ['name', 'short_description', 'description', 'location', 'why_visit'],

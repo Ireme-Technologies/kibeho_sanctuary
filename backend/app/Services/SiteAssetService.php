@@ -725,6 +725,7 @@ class SiteAssetService
             'pilgrimage_services' => ['image', 'detail_image'],
             'facilities' => ['cover_image', 'featured_image', 'gallery'],
             'news_posts' => ['cover_image', 'author_avatar'],
+            'announcements' => ['image', 'file_url'],
             'activities' => ['image'],
             'upcoming_pilgrimages' => ['image', 'archives'],
             'videos' => ['thumbnail_url'],
@@ -739,6 +740,12 @@ class SiteAssetService
     private function contentUsageTables(): array
     {
         return [
+            'announcements' => [
+                'area' => 'Announcements',
+                'href' => '/admin/announcements',
+                'title' => 'title',
+                'columns' => ['image', 'file_url'],
+            ],
             'news_posts' => [
                 'area' => 'News',
                 'href' => '/admin/blog',

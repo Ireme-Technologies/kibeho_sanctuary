@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useTrackView } from '@utils/track'
 import { useContent } from '@context/ContentContext'
 import { useLocale } from '@context/LocaleContext'
 import FormPrivacy from '@components/FormPrivacy'
@@ -54,6 +55,7 @@ export default function PilgrimageDetailPage() {
   const { upcomingPilgrimages, blogPosts, offerings } = useContent()
   const { t, locale } = useLocale()
   const pilgrimage = (upcomingPilgrimages || []).find((item) => item.slug === slug)
+  useTrackView('upcoming-pilgrimages', pilgrimage?.id)
 
   const [values, setValues] = useState(initialForm)
   const [errors, setErrors] = useState({})
@@ -350,7 +352,7 @@ export default function PilgrimageDetailPage() {
                 {`Take part in ${pilgrimage.title}${occasionWhen || whenLabel ? ` on ${occasionWhen || whenLabel}` : ''}.`}
               </p>
             </div>
-            <SharePageBar title={pilgrimage.title} />
+            <SharePageBar title={pilgrimage.title} type="upcoming-pilgrimages" id={pilgrimage.id} />
           </div>
           {pilgrimage.registrationOpen === false ? (
             <p className={styles.formIntro}>Registration is closed. You may still send a message.</p>

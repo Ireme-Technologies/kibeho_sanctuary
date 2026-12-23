@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useTrackView } from '@utils/track'
+import ShareButtons from '@components/share/ShareButtons'
 import { useLocale } from '@context/LocaleContext'
 import { fetchPastoralTeamMember } from '@api/cms'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
@@ -14,6 +16,7 @@ export default function PastoralTeamDetailPage() {
   const [item, setItem] = useState(null)
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
+  useTrackView('pastoral-team', item?.id)
 
   useEffect(() => {
     setLoading(true)
@@ -49,6 +52,7 @@ export default function PastoralTeamDetailPage() {
       }
     >
       <ContentLocaleNotice translations={item.translations} />
+      <ShareButtons type="pastoral-team" item={item} title={item.name || item.title} compact />
       {bio ? <RichText html={bio} /> : null}
     </ItemProfile>
   )

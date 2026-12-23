@@ -10,6 +10,9 @@ const TYPE = {
   create: 'Added', update: 'Edit', delete: 'Deletion', publish: 'New item', translation: 'Translation', restore: 'Restored',
 }
 const STATUS = { pending: 'Waiting for review', returned: 'Sent back', published: 'Published', withdrawn: 'Withdrawn' }
+const isImage = (value) => /^(https?:\/\/|\/)\S+\.(jpe?g|png|gif|webp|svg)(\?\S*)?$/i.test(value || '')
+const shown = (value) =>
+  isImage(value) ? <img src={value} alt={value} style={{ maxWidth: 160, maxHeight: 160, objectFit: 'contain' }} /> : value || '—'
 const readable = (value) => String(value || '').replace(/[-_.]/g, ' ')
 
 export default function ReviewAdminPage() {
@@ -53,6 +56,35 @@ export default function ReviewAdminPage() {
     return undefined
   }
 
+  // Deletions and translations still need a decision one by one.
+  const batch = canPublish && tab === 'open'
+    ? (items || []).filter((item) => item.status === 'pending' && ['update', 'publish'].includes(item.type)).reverse()
+    : []
+
+  const publishAll = async () => {
+    const ok = await confirmAction({
+      title: 'Publish these changes?',
+      text: `${batch.length} edits and new items will go live: ${batch.map((item) => item.label || readable(item.subject)).join(', ')}. Deletions and translations stay here for you to check one by one.`,
+      confirmLabel: 'Publish all',
+    })
+    if (!ok) return
+    setBusy(true)
+    const failed = []
+    for (const item of batch) {
+      try {
+        await api(`/api/content-changes/${item.id}/approve`, { method: 'POST', body: {} })
+      } catch {
+        failed.push(item.label || readable(item.subject))
+      }
+    }
+    await load().catch(() => {})
+    window.dispatchEvent(new Event('cms:review-changed'))
+    setBusy(false)
+    setFlash(failed.length
+      ? { type: 'error', message: `Not published, please check one by one: ${failed.join(', ')}` }
+      : { type: 'success', message: 'Published.' })
+  }
+
   const restore = async (item) => {
     const ok = await confirmAction({
       title: 'Restore the earlier version?',
@@ -84,6 +116,14 @@ export default function ReviewAdminPage() {
 
       {['super_admin', 'publisher'].includes(user?.role) && tab === 'open' ? <ApprovalDeputies /> : null}
 
+      {batch.length > 1 ? (
+        <p>
+          <button type="button" className={styles.btn} disabled={busy} onClick={publishAll}>
+            {`Publish all edits and new items (${batch.length})`}
+          </button>
+        </p>
+      ) : null}
+
       {items === null ? <p className={styles.muted}>Loading…</p> : null}
       {items?.length === 0 ? <div className={styles.card}><p>{tab === 'open' ? 'Nothing is waiting.' : 'No history yet.'}</p></div> : null}
 
@@ -106,8 +146,8 @@ export default function ReviewAdminPage() {
                   {item.diff.map((row) => (
                     <tr key={row.field}>
                       <td>{readable(row.field)}</td>
-                      {item.type === 'publish' ? null : <td style={{ whiteSpace: 'pre-wrap' }}>{row.before || '—'}</td>}
-                      <td style={{ whiteSpace: 'pre-wrap' }}>{row.after || '—'}</td>
+                      {item.type === 'publish' ? null : <td style={{ whiteSpace: 'pre-wrap' }}>{shown(row.before)}</td>}
+                      <td style={{ whiteSpace: 'pre-wrap' }}>{shown(row.after)}</td>
                     </tr>
                   ))}
                 </tbody>

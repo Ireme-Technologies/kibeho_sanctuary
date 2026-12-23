@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AccommodationReservationController;
+use App\Http\Controllers\Api\AnnouncementController;
+use App\Http\Controllers\Api\StatisticsController;
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AudioItemController;
 use App\Http\Controllers\Api\AuthController;
@@ -58,6 +60,10 @@ Route::get('/facilities/{slug}', [FacilityController::class, 'show']);
 
 Route::get('/news', [NewsPostController::class, 'index']);
 Route::get('/news/{slug}', [NewsPostController::class, 'show']);
+
+Route::get('/announcements', [AnnouncementController::class, 'index']);
+Route::get('/announcements/{slug}', [AnnouncementController::class, 'show']);
+Route::post('/track', [StatisticsController::class, 'track'])->middleware('throttle:120,1');
 
 Route::get('/activities', [ActivityController::class, 'index']);
 Route::get('/activities/{slug}', [ActivityController::class, 'show']);
@@ -150,6 +156,13 @@ Route::middleware(['auth:sanctum', 'super_admin', 'workflow'])->group(function (
     Route::post('/news', [NewsPostController::class, 'store']);
     Route::put('/news/{newsPost}', [NewsPostController::class, 'update']);
     Route::delete('/news/{newsPost}', [NewsPostController::class, 'destroy']);
+
+    Route::post('/announcements', [AnnouncementController::class, 'store']);
+    Route::put('/announcements/{announcement}', [AnnouncementController::class, 'update']);
+    Route::delete('/announcements/{announcement}', [AnnouncementController::class, 'destroy']);
+
+    Route::get('/statistics', [StatisticsController::class, 'summary']);
+    Route::post('/ai/read-poster', [AnnouncementController::class, 'readText'])->middleware('throttle:20,1');
 
     Route::post('/activities', [ActivityController::class, 'store']);
     Route::put('/activities/{activity}', [ActivityController::class, 'update']);

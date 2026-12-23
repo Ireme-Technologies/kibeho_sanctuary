@@ -24,6 +24,7 @@ class SiteBackupService
         'facilities',
         'accommodation_reservations',
         'news_posts',
+        'announcements',
         'activities',
         'upcoming_pilgrimages',
         'videos',
@@ -45,6 +46,7 @@ class SiteBackupService
         'pilgrim_enquiry_documents',
         'content_changes',
         'translation_states',
+        'site_events',
     ];
 
     public function status(): array

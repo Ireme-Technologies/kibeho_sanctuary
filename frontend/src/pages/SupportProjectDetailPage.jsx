@@ -1,6 +1,8 @@
 import { useLocale } from '@context/LocaleContext'
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { useTrackView } from '@utils/track'
+import ShareButtons from '@components/share/ShareButtons'
 import { fetchShrineProject } from '@api/cms'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
 import ItemProfile, { itemProfileStyles as profile } from '@components/ItemProfile'
@@ -30,6 +32,7 @@ export default function SupportProjectDetailPage() {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [lightbox, setLightbox] = useState({ open: false, index: 0 })
+  useTrackView('shrine-projects', item?.id)
 
   useEffect(() => {
     setLoading(true)
@@ -71,6 +74,7 @@ export default function SupportProjectDetailPage() {
         }
       >
         <ContentLocaleNotice translations={item.translations} />
+        <ShareButtons type="shrine-projects" item={item} title={item.title} compact />
         {item.phase ? <p className={profile.meta}>{item.phase}</p> : null}
         {item.description ? <RichText html={item.description} /> : null}
       </ItemProfile>

@@ -34,6 +34,10 @@ class EditorialService
         ]);
 
         if ($open) {
+            // A second save that sends only some fields (Hide, for example) must not drop the first one's.
+            if ($type === 'update' && $open->type === 'update') {
+                $values['payload'] = array_merge($open->payload ?? [], $values['payload'] ?? []);
+            }
             $open->update($values);
 
             return $open;

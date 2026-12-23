@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { track } from '@utils/track'
 import { ExternalLink, Play, X } from 'lucide-react'
 import PageHeader from '@components/ui/PageHeader'
 import ContentLocaleNotice from '@components/ContentLocaleNotice'
@@ -16,6 +17,10 @@ export default function VideosPage() {
   const [items, setItems] = useState([])
   const [error, setError] = useState('')
   const [active, setActive] = useState(null)
+  const watch = (item) => {
+    track('videos', item.id, 'play')
+    setActive(item)
+  }
 
   useEffect(() => {
     fetchVideos({ locale })
@@ -59,7 +64,7 @@ export default function VideosPage() {
                 <button
                   type="button"
                   className={styles.thumbBtn}
-                  onClick={() => setActive(item)}
+                  onClick={() => watch(item)}
                   aria-label={`${t('watchHere')}: ${item.title}`}
                 >
                   {item.thumbnailUrl ? (
@@ -78,12 +83,13 @@ export default function VideosPage() {
                     <p className={styles.excerpt}>{excerpt(item.description)}</p>
                   ) : null}
                   <div className={styles.actions}>
-                    <button type="button" className={styles.watchBtn} onClick={() => setActive(item)}>
+                    <button type="button" className={styles.watchBtn} onClick={() => watch(item)}>
                       {t('watchHere')}
                     </button>
                     <a
                       className={styles.ytBtn}
                       href={item.watchUrl || item.youtubeUrl}
+                      onClick={() => track('videos', item.id, 'play')}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
