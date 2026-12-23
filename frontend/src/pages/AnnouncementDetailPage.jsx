@@ -85,7 +85,7 @@ export default function AnnouncementDetailPage() {
           </p>
           <h1 className={styles.title}>{item.title}</h1>
           <ContentLocaleNotice translations={item.translations} />
-          {item.summary ? <RichText html={item.summary} className={styles.summary} /> : null}
+          {item.summary && !item.body ? <p className={styles.summary}>{item.summary}</p> : null}
         </header>
 
         {share}

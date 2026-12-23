@@ -204,7 +204,7 @@ export default function PilgrimageDetailPage() {
             </div>
           )}
           {leadImage ? null : <ContentLocaleNotice translations={pilgrimage.translations} />}
-          {pilgrimage.lead ? <p className={styles.lead}>{pilgrimage.lead}</p> : null}
+          {pilgrimage.lead && !pilgrimage.description ? <p className={styles.lead}>{pilgrimage.lead}</p> : null}
           {pilgrimage.description ? <RichText html={pilgrimage.description} className={styles.body} /> : null}
           {showOccasion ? (
             <p className={`${styles.occasionNote} ${styles[occasion.status] || ''}`}>

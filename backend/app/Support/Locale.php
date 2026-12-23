@@ -312,7 +312,9 @@ class Locale
 
     public static function excerpt(?string $html, int $max = 160): string
     {
-        $text = html_entity_decode(strip_tags((string) $html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Keep a space where one paragraph, heading or line ends and the next begins.
+        $html = preg_replace('~<(br\s*/?|/(p|h[1-6]|li|div|blockquote|td|th))>~i', ' $0', (string) $html) ?? (string) $html;
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
         if ($text === '') {
             return '';
@@ -327,6 +329,22 @@ class Locale
         }
 
         return rtrim($trimmed, '.,;: ').'…';
+    }
+
+    /**
+     * Short text for cards, lists and link previews, made from the main text so editors write only one field.
+     * Older items that only have the short text keep showing it.
+     *
+     * @param  array<string, mixed>  $resolved
+     */
+    public static function shortText(array $resolved, string $long, string $short, int $max = 160): ?string
+    {
+        $text = self::excerpt($resolved[$long] ?? null, $max);
+        if ($text === '') {
+            $text = self::excerpt($resolved[$short] ?? null, $max);
+        }
+
+        return $text === '' ? null : $text;
     }
 
     /**

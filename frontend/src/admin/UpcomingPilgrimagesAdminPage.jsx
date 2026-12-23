@@ -18,13 +18,12 @@ import ListTitle from './components/ListTitle'
 import { formatEventWhen, formatRecurrence, RECURRENCE_OPTIONS } from '@utils/eventTime'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['title', 'meta', 'short_description', 'description', 'location']
+const LOCALE_FIELDS = ['title', 'meta', 'description', 'location']
 
 const empty = {
   title: '',
   event_type: 'pilgrimage',
   meta: '',
-  short_description: '',
   description: '',
   image: '',
   location: '',
@@ -84,7 +83,6 @@ export default function UpcomingPilgrimagesAdminPage() {
       title: item.title || '',
       event_type: item.eventType || 'pilgrimage',
       meta: item.meta || '',
-      short_description: item.lead || '',
       description: item.description || '',
       image: item.image || '',
       location: item.location || '',
@@ -330,16 +328,8 @@ export default function UpcomingPilgrimagesAdminPage() {
             </select>
           </div>
           <div className={styles.field}>
-            <label>Summary</label>
-            <textarea
-              rows={2}
-              value={getLocaleField(form, 'short_description', localeTab, defaultLocale)}
-              onChange={(e) => setForm(setLocaleField(form, 'short_description', localeTab, e.target.value, defaultLocale))}
-              placeholder="One or two sentences shown under the title on the celebration page"
-            />
-          </div>
-          <div className={styles.field}>
             <label>Page text</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'description', localeTab, defaultLocale)}
               onChange={(html) => setForm(setLocaleField(form, 'description', localeTab, html, defaultLocale))}

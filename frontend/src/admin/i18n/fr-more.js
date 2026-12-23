@@ -1063,4 +1063,12 @@ export default {
   'Publish all': 'Tout publier',
   'Publish these changes?': 'Publier ces modifications ?',
   'Publish all edits and new items': 'Publier toutes les modifications et nouveautés',
+  'The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).':
+    'Les premières phrases s’affichent automatiquement sur les cartes et dans les aperçus de liens (WhatsApp, Facebook).',
+  Text: 'Texte',
+  'Article text': 'Texte de l’article',
+  'Message text': 'Texte du message',
+  'Historical insights': 'Repères historiques',
+  'This could not be saved: the server has not finished updating. Please ask the site developer to complete the update, then try again.':
+    'Impossible d’enregistrer : la mise à jour du serveur n’est pas terminée. Demandez au développeur du site de la terminer, puis réessayez.',
 }

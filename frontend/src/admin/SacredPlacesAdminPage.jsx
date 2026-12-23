@@ -17,7 +17,7 @@ import { LocaleColumnHeaders, LocaleColumnCells } from './components/LocaleColum
 import ListTitle from './components/ListTitle'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['name', 'short_description', 'description', 'location', 'why_visit']
+const LOCALE_FIELDS = ['name', 'description', 'location', 'why_visit']
 
 const TYPE_OPTIONS = [
   { value: 'apparition_site', label: 'Apparition site' },
@@ -37,7 +37,6 @@ function emptyForm(fixedType) {
     type: fixedType || 'main_place',
     category: '',
     name: '',
-    short_description: '',
     description: '',
     why_visit: '',
     key_points_text: '',
@@ -103,7 +102,6 @@ export default function SacredPlacesAdminPage({ fixedType } = {}) {
       type: fixedType || item.type || 'main_place',
       category: item.category || '',
       name: item.name || '',
-      short_description: item.short_description || '',
       description: item.description || '',
       why_visit: item.whyVisit || '',
       key_points_text: keyPointsToText(item.keyPoints),
@@ -296,16 +294,8 @@ export default function SacredPlacesAdminPage({ fixedType } = {}) {
             />
           </div>
           <div className={styles.field}>
-            <label>Card summary</label>
-            <textarea
-              rows={3}
-              value={getLocaleField(form, 'short_description', localeTab, defaultLocale)}
-              onChange={(e) => setForm(setLocaleField(form, 'short_description', localeTab, e.target.value, defaultLocale))}
-              placeholder="Short line shown on the homepage and place cards"
-            />
-          </div>
-          <div className={styles.field}>
             <label>Description</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'description', localeTab, defaultLocale)}
               onChange={(html) => setForm(setLocaleField(form, 'description', localeTab, html, defaultLocale))}

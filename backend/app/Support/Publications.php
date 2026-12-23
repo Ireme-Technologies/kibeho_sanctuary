@@ -12,17 +12,17 @@ class Publications
 {
     /** type => [label, public path ({slug} is replaced), description column, image column] */
     public const MAP = [
-        'announcements' => ['Announcements', '/announcements/{slug}', 'summary', 'image'],
-        'news' => ['News', '/news/{slug}', 'excerpt', 'cover_image'],
-        'upcoming-pilgrimages' => ['Celebrations', '/pilgrimages/{slug}', 'short_description', 'image'],
+        'announcements' => ['Announcements', '/announcements/{slug}', 'body', 'image'],
+        'news' => ['News', '/news/{slug}', 'body', 'cover_image'],
+        'upcoming-pilgrimages' => ['Celebrations', '/pilgrimages/{slug}', 'description', 'image'],
         'shrine-projects' => ['Projects', '/support/projects/{slug}', 'short_description', 'cover_image'],
         'pastoral-team' => ['Pastoral team', '/shrine/pastoral-team/{slug}', 'bio', 'photo'],
         'communities' => ['Communities', '/shrine/communities/{slug}', 'description', 'cover_image'],
-        'visionaries' => ['Visionaries', '/shrine/visionaries/{slug}', 'summary', 'photo'],
+        'visionaries' => ['Visionaries', '/shrine/visionaries/{slug}', 'description', 'photo'],
         'spiritual-books' => ['Books', '/spirituality/books', 'description', 'cover_image'],
         'audio-items' => ['Audio', '/news/audio', 'description', 'cover_image'],
         'videos' => ['Videos', '/news/videos', 'description', 'thumbnail_url'],
-        'mary-messages' => ['Messages of Mary', '/shrine/messages', 'summary', 'image'],
+        'mary-messages' => ['Messages of Mary', '/shrine/messages', 'body', 'image'],
         'pages' => ['Pages', null, null, null],
     ];
 
@@ -83,12 +83,22 @@ class Publications
         return true;
     }
 
+    /** Older short texts, used for the preview only when the main text is empty. */
+    private const OLD_SHORT = [
+        'announcements' => 'summary',
+        'news' => 'excerpt',
+        'upcoming-pilgrimages' => 'short_description',
+        'visionaries' => 'summary',
+        'mary-messages' => 'summary',
+    ];
+
     /** Title, description and picture in the visitor's language. */
     public static function preview(string $type, Model $record, string $locale): array
     {
         [, , $descCol, $imageCol] = self::MAP[$type];
         $titleCol = $record->getAttribute('title') !== null ? 'title' : 'name';
-        $fields = array_values(array_filter([$titleCol, $descCol]));
+        $shortCol = self::OLD_SHORT[$type] ?? null;
+        $fields = array_values(array_filter([$titleCol, $descCol, $shortCol]));
         $base = [];
         foreach ($fields as $field) {
             $base[$field] = $record->getAttribute($field);
@@ -97,7 +107,7 @@ class Publications
 
         return [
             'title' => (string) ($text[$titleCol] ?? ContentTypes::label($record)),
-            'description' => $descCol ? self::plain((string) ($text[$descCol] ?? '')) : '',
+            'description' => $descCol ? (string) Locale::shortText($text, $descCol, (string) $shortCol, 200) : '',
             'image' => $imageCol ? $record->getAttribute($imageCol) : null,
         ];
     }

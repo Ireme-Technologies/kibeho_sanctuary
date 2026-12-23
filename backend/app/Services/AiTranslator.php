@@ -22,13 +22,13 @@ class AiTranslator
 {
     /** Text fields per content type (same lists as the admin edit screens). */
     public const FIELDS = [
-        'news' => ['title', 'excerpt', 'body'],
-        'announcements' => ['title', 'summary', 'body', 'category'],
-        'upcoming-pilgrimages' => ['title', 'meta', 'short_description', 'description', 'location'],
+        'news' => ['title', 'body'],
+        'announcements' => ['title', 'body', 'category'],
+        'upcoming-pilgrimages' => ['title', 'meta', 'description', 'location'],
         'mass-schedules' => ['day_label', 'title', 'notes'],
-        'sacred-places' => ['name', 'short_description', 'description', 'location', 'why_visit'],
-        'visionaries' => ['name', 'summary', 'description', 'period_label'],
-        'mary-messages' => ['title', 'summary', 'body', 'theme', 'date_context'],
+        'sacred-places' => ['name', 'description', 'location', 'why_visit'],
+        'visionaries' => ['name', 'description', 'period_label'],
+        'mary-messages' => ['title', 'body', 'theme', 'date_context'],
         'official-prayers' => ['title', 'time_label', 'description'],
         'spiritual-books' => ['title', 'author', 'description', 'availability_note'],
         'audio-items' => ['title', 'description'],

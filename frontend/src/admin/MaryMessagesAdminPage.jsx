@@ -16,12 +16,11 @@ import { LocaleColumnHeaders, LocaleColumnCells } from './components/LocaleColum
 import ListTitle from './components/ListTitle'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['title', 'summary', 'body', 'theme', 'date_context']
+const LOCALE_FIELDS = ['title', 'body', 'theme', 'date_context']
 
 const empty = {
   number: '',
   title: '',
-  summary: '',
   body: '',
   date_context: '',
   theme: '',
@@ -61,7 +60,6 @@ export default function MaryMessagesAdminPage() {
     setForm({
       number: item.number ?? '',
       title: item.title || '',
-      summary: item.summary || '',
       body: item.body || '',
       date_context: item.dateContext || '',
       theme: item.theme || '',
@@ -197,15 +195,8 @@ export default function MaryMessagesAdminPage() {
             />
           </div>
           <div className={styles.field}>
-            <label>Summary</label>
-            <textarea
-              rows={3}
-              value={getLocaleField(form, 'summary', localeTab, defaultLocale)}
-              onChange={(e) => setForm(setLocaleField(form, 'summary', localeTab, e.target.value, defaultLocale))}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Body</label>
+            <label>Message text</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'body', localeTab, defaultLocale)}
               onChange={(html) => setForm(setLocaleField(form, 'body', localeTab, html, defaultLocale))}

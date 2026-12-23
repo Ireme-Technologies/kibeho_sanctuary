@@ -11,11 +11,10 @@ import { LocaleColumnHeaders, LocaleColumnCells } from './components/LocaleColum
 import ListTitle from './components/ListTitle'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['title', 'excerpt', 'body']
+const LOCALE_FIELDS = ['title', 'body']
 
 const empty = {
   title: '',
-  excerpt: '',
   body: '',
   category: 'News',
   tags: '',
@@ -70,7 +69,6 @@ export default function BlogAdminPage() {
     setEditingId(item.id)
     setForm({
       title: item.title || '',
-      excerpt: item.excerpt || '',
       body: item.body || '',
       category: item.category || '',
       tags: (item.tags || []).join(', '),
@@ -202,14 +200,8 @@ export default function BlogAdminPage() {
             />
           </div>
           <div className={styles.field}>
-            <label>Excerpt</label>
-            <RichTextEditor
-              value={getLocaleField(form, 'excerpt', localeTab, defaultLocale)}
-              onChange={(html) => setForm(setLocaleField(form, 'excerpt', localeTab, html, defaultLocale))}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Body</label>
+            <label>Article text</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'body', localeTab, defaultLocale)}
               onChange={(html) => setForm(setLocaleField(form, 'body', localeTab, html, defaultLocale))}

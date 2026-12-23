@@ -111,7 +111,7 @@ class VisionaryController extends Controller
             'periodLabel' => $resolved['period_label'],
             'periodStart' => $item->period_start,
             'periodEnd' => $item->period_end,
-            'summary' => $resolved['summary'],
+            'summary' => Locale::shortText($resolved, 'description', 'summary'),
             'description' => $resolved['description'],
             'isApproved' => $item->is_approved,
             'sortOrder' => $item->sort_order,

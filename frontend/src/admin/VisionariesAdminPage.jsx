@@ -16,12 +16,11 @@ import { LocaleColumnHeaders, LocaleColumnCells } from './components/LocaleColum
 import ListTitle from './components/ListTitle'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['name', 'summary', 'description', 'period_label']
+const LOCALE_FIELDS = ['name', 'description', 'period_label']
 
 const empty = {
   slug: '',
   name: '',
-  summary: '',
   description: '',
   period_label: '',
   period_start: '',
@@ -63,7 +62,6 @@ export default function VisionariesAdminPage() {
     setForm({
       slug: item.slug || '',
       name: item.name || '',
-      summary: item.summary || '',
       description: item.description || '',
       period_label: item.periodLabel || '',
       period_start: item.periodStart || '',
@@ -222,18 +220,8 @@ export default function VisionariesAdminPage() {
             />
           </div>
           <div className={styles.field}>
-            <label>Short description (listing page)</label>
-            <textarea
-              rows={3}
-              value={getLocaleField(form, 'summary', localeTab, defaultLocale)}
-              onChange={(e) =>
-                setForm(setLocaleField(form, 'summary', localeTab, e.target.value, defaultLocale))
-              }
-              placeholder="One or two sentences shown on the main Visionaries page."
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Historical insights (detail page)</label>
+            <label>Historical insights</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'description', localeTab, defaultLocale)}
               onChange={(html) =>

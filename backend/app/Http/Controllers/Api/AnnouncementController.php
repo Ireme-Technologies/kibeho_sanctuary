@@ -129,7 +129,7 @@ class AnnouncementController extends Controller
             'id' => $item->id,
             'slug' => $item->slug,
             'title' => $text['title'],
-            'summary' => $text['summary'],
+            'summary' => Locale::shortText($text, 'body', 'summary'),
             'body' => $text['body'],
             'category' => $text['category'],
             'image' => $item->image,

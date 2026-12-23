@@ -99,7 +99,7 @@ class MaryMessageController extends Controller
             'id' => $item->id,
             'number' => $item->number,
             'title' => $resolved['title'],
-            'summary' => $resolved['summary'],
+            'summary' => Locale::shortText($resolved, 'body', 'summary'),
             'body' => $resolved['body'],
             'dateContext' => $resolved['date_context'],
             'theme' => $resolved['theme'],

@@ -20,14 +20,16 @@ import { LocaleColumnHeaders, LocaleColumnCells } from './components/LocaleColum
 import ListTitle from './components/ListTitle'
 import styles from './admin.module.css'
 
-const LOCALE_FIELDS = ['title', 'summary', 'body', 'category']
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+const LOCALE_FIELDS = ['title', 'body', 'category']
 const CATEGORIES = ['Programme', 'Liturgy', 'Pilgrimage', 'Notice', 'Press release', 'Pastoral letter']
 
 const today = () => new Date().toISOString().slice(0, 10)
 
 const empty = () => ({
   title: '',
-  summary: '',
   body: '',
   category: 'Programme',
   image: '',
@@ -111,7 +113,6 @@ export default function AnnouncementsAdminPage() {
     setEditingId(item.id)
     setForm({
       title: item.title || '',
-      summary: item.summary || '',
       body: item.body || '',
       category: item.category || '',
       image: item.image || '',
@@ -200,8 +201,9 @@ export default function AnnouncementsAdminPage() {
         let next = f
         const fill = (code) => {
           if (result.title) next = setLocaleField(next, 'title', code, result.title, defaultLocale)
-          if (result.summary) next = setLocaleField(next, 'summary', code, `<p>${result.summary}</p>`, defaultLocale)
-          if (result.body) next = setLocaleField(next, 'body', code, result.body, defaultLocale)
+          // One text field: the full text, or the summary when the file had little text.
+          const text = result.body || (result.summary ? `<p>${escapeHtml(result.summary)}</p>` : '')
+          if (text) next = setLocaleField(next, 'body', code, text, defaultLocale)
         }
         fill(target)
         // Visitors in the main language see the original until it is translated.
@@ -318,15 +320,8 @@ export default function AnnouncementsAdminPage() {
             />
           </div>
           <div className={styles.field}>
-            <label>Short summary</label>
-            <p className={styles.muted}>One or two sentences, shown on cards and in link previews.</p>
-            <RichTextEditor
-              value={getLocaleField(form, 'summary', localeTab, defaultLocale)}
-              onChange={(html) => setForm(setLocaleField(form, 'summary', localeTab, html, defaultLocale))}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Full text (optional)</label>
+            <label>Text</label>
+            <p className={styles.muted}>The first sentences are shown automatically on cards and in link previews (WhatsApp, Facebook).</p>
             <RichTextEditor
               value={getLocaleField(form, 'body', localeTab, defaultLocale)}
               onChange={(html) => setForm(setLocaleField(form, 'body', localeTab, html, defaultLocale))}

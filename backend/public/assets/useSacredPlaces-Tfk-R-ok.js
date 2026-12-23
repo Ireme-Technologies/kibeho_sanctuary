@@ -1,0 +1,1 @@
+import{r as t,aX as i,af as d}from"./index-BUOkVvO1.js";function m(a,s){const[n,c]=t.useState([]),[o,f]=t.useState(""),[l,u]=t.useState(!1);return t.useEffect(()=>{let e=!1;return u(!1),f(""),i({type:a,locale:s}).then(r=>{e||c(Array.isArray(r)?r:[])}).catch(r=>{e||(c([]),f(d(r)))}).finally(()=>{e||u(!0)}),()=>{e=!0}},[a,s]),{items:n,error:o,loaded:l}}export{m as u};

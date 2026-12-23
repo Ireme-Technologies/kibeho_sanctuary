@@ -112,7 +112,7 @@ class NewsPostController extends Controller
             'id' => $post->id,
             'slug' => $post->slug,
             'title' => $resolved['title'],
-            'excerpt' => $resolved['excerpt'],
+            'excerpt' => Locale::shortText($resolved, 'body', 'excerpt'),
             'body' => $resolved['body'],
             'category' => $resolved['category'],
             'tags' => $post->tags ?? [],

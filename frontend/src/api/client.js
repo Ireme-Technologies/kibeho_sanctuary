@@ -93,7 +93,13 @@ export async function api(path, options = {}) {
   if (!response.ok) {
     const raw = String(data.message || 'Request failed')
     const missingRoute = response.status === 404 && /route .+ could not be found/i.test(raw)
-    const error = new Error(missingRoute ? 'This content is not available yet.' : raw)
+    const writing = String(options.method || 'GET').toUpperCase() !== 'GET'
+    const message = !missingRoute
+      ? raw
+      : writing
+        ? 'This could not be saved: the server has not finished updating. Please ask the site developer to complete the update, then try again.'
+        : 'This content is not available yet.'
+    const error = new Error(message)
     error.status = response.status
     error.errors = data.errors
     error.missingRoute = missingRoute

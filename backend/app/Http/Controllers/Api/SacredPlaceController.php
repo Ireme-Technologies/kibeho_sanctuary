@@ -149,7 +149,7 @@ class SacredPlaceController extends Controller
             'coverImage' => $item->cover_image,
             'gallery' => $item->gallery ?? [],
             'location' => $resolved['location'],
-            'short_description' => $resolved['short_description'],
+            'short_description' => Locale::shortText($resolved, 'description', 'short_description'),
             'linkPath' => $item->link_path,
             'sortOrder' => $item->sort_order,
             'isPublished' => $item->is_published,

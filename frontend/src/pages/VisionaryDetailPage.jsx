@@ -111,7 +111,6 @@ export default function VisionaryDetailPage() {
         {item.isApproved === false ? (
           <p className={styles.approvalNote}>Not approved by the Church</p>
         ) : null}
-        {item.summary && item.description ? <p>{item.summary}</p> : null}
         {!item.description && !item.summary ? (
           <p className={styles.empty}>Historical details will be added soon.</p>
         ) : null}
