@@ -50,6 +50,7 @@ export const NAV_PATH_KEYS = {
   '/news?category=Chronicles': 'nav.chronicles',
   '/news?category=Articles': 'nav.articles',
   '/news?category=Announcements': 'nav.announcements',
+  '/announcements': 'nav.announcements',
   '/news/audio': 'nav.audio',
   '/news/documentaries': 'nav.documentaries',
   '/news/broadcast': 'nav.broadcast',

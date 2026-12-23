@@ -1,5 +1,5 @@
 import lazyWithReload from '@utils/lazyWithReload'
-import { createBrowserRouter, Navigate, useParams, useLocation } from 'react-router-dom'
+import { createBrowserRouter, Navigate, useParams, useLocation, useSearchParams } from 'react-router-dom'
 import { Suspense } from 'react'
 import PageLoader from '@components/ui/PageLoader'
 import Layout from '@components/layout/Layout'
@@ -111,6 +111,15 @@ function DocumentariesPage() {
 
 function BroadcastPage() {
   return <Wrap Component={AudioCatalogPage} type="broadcast" />
+}
+
+/** Old menus linked to news filtered by "Announcements"; announcements have their own page now. */
+function NewsPage() {
+  const [params] = useSearchParams()
+  if ((params.get('category') || '').trim().toLowerCase() === 'announcements') {
+    return <LocalizedNavigate to="/announcements" />
+  }
+  return <Wrap Component={BlogPage} />
 }
 
 function LocalizedNavigate({ to, replace = true }) {
@@ -226,7 +235,7 @@ const localizedChildren = [
   { path: 'faq', element: <LocalizedNavigate to="/shrine/faq" /> },
   { path: 'announcements', element: <Wrap Component={AnnouncementsPage} /> },
   { path: 'announcements/:slug', element: <Wrap Component={AnnouncementDetailPage} /> },
-  { path: 'news', element: <Wrap Component={BlogPage} /> },
+  { path: 'news', element: <NewsPage /> },
   { path: 'news/videos', element: <Wrap Component={VideosPage} /> },
   { path: 'news/:slug', element: <Wrap Component={BlogPostPage} /> },
   { path: 'gallery', element: <Wrap Component={GalleryPage} /> },

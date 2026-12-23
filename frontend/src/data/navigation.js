@@ -55,7 +55,7 @@ export const primaryNav = [
     children: [
       { label: 'Chronicles', path: '/news?category=Chronicles' },
       { label: 'Articles', path: '/news?category=Articles' },
-      { label: 'Announcements', path: '/news?category=Announcements' },
+      { label: 'Announcements', path: '/announcements' },
       { label: 'Gallery', path: '/gallery' },
     ],
   },
